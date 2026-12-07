@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <script>if(location.pathname==="/management")location.replace("/management/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>破局十六週｜政大商圈跨域引流 × 假期飯友</title>
+<title>假期不空城｜政大商圈寒暑假客源活化計畫</title>
 <meta name="description" content="動物園 × 政大商圈轉盤優惠券，與心動鈴飯友媒合——讓政大商圈在寒暑假也熱鬧。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261207">
 </head>
 <body data-page="home">
 <div id="hdr"></div>
@@ -18,10 +18,10 @@
 <main id="top">
 <section class="hero">
   <h1 class="hero-title">
-    <span class="line reveal" data-i18n="hero.t1">破局</span>
-    <span class="line reveal d1" data-i18n="hero.t2">十六週</span>
+    <span class="line reveal" data-i18n="hero.t1">假期</span>
+    <span class="line reveal d1" data-i18n="hero.t2">不空城</span>
   </h1>
-  <p class="hero-sub reveal d2" data-i18n-html="hero.sub">政大商圈跨域引流 <b>×</b> 假期飯友</p>
+  <p class="hero-sub reveal d2" data-i18n-html="hero.sub">政大商圈寒暑假客源活化計畫</p>
   <p class="hero-lead reveal d2" data-i18n="hero.lead">學期縮短、假期拉長，學生一走商圈就空。我們用兩條路把人帶回指南路：讓動物園遊客轉出一張優惠券，讓留校的你找到一起吃飯的人。</p>
   <div class="hero-cta reveal d3">
     <button class="btn btn-ink" data-go="#wheel" data-i18n="hero.cta1">🎡 轉盤優惠券</button>
@@ -75,7 +75,7 @@
       </div>
       <p class="mode-desc" id="modeDesc"></p>
       <button class="btn btn-ink btn-lg" id="spinBtn" data-i18n="wheel.spin">SPIN · 轉出優惠</button>
-      <p class="tiny" data-i18n="wheel.terms">每張優惠券標明最低消費、適用時段與人數；實際優惠以店家現場公告為準。</p>
+      <p class="tiny" data-i18n="wheel.terms">優惠約 1 成、最高 1.5 成，以加量或送品項為主；每家店每日限量發放，出示 QR Code 即可核銷。實際優惠以店家現場公告為準。</p>
     </div>
     <div class="wheel-stage reveal d1">
       <div class="pointer"></div>
@@ -94,7 +94,7 @@
         <button class="btn btn-ghost" id="mapBtn" data-i18n="coupon.map">🚌 交通指引</button>
         <button class="btn btn-ghost" id="againBtn" data-i18n="coupon.again">再轉一次</button>
       </div>
-      <div class="transit" id="transit" hidden><p data-i18n-html="coupon.transit"></p></div>
+      <div class="transit" id="transit" hidden><p data-i18n-html="coupon.transit"><b>動物園到政大</b>：在動物園站周邊搭往「政大」方向的公車，約 10 分鐘到政大站，下車走幾步就是商圈；來回約 30 分鐘。即時路線請查「台北等公車」。</p><p class="parking" data-i18n-html="coupon.parking"><b>開車來？</b>商圈周邊車位有限，假日尤其難找，建議搭公車前往。停車資訊整理中。</p></div>
     </div>
     <div class="coupon-stub">
       <div class="qr" id="qr"></div>
@@ -113,6 +113,6 @@
 
 <div id="ftr"></div>
 <div class="toast" id="toast"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261207"></script>
 </body>
 </html>

@@ -457,3 +457,24 @@ tbody tr:hover{background:var(--bg2)}
   .hero-cta{flex-wrap:nowrap;gap:10px}
   .hero-cta .btn{padding:14px 8px;font-size:14px;white-space:nowrap;letter-spacing:0;min-width:0}
 }
+
+/* deck-based sections */
+.voices{margin-top:28px}
+.voice h3{font-size:24px;margin:12px 0 18px}
+.stat-list{list-style:none;display:flex;flex-direction:column;gap:16px;margin:0;padding:0}
+.stat-list li{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:baseline;padding-top:16px;border-top:1px solid var(--line)}
+.stat-list b{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-size:30px;font-weight:700;line-height:1.1;white-space:nowrap}
+.stat-list span{font-size:15px;color:var(--muted)}
+.fix-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fix{display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:transform .4s var(--spring),box-shadow .3s}
+.fix:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.fix .num{font-size:28px}
+.fix small{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+.fix b{font-size:19px;line-height:1.4}
+.join{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.join h3{font-size:30px;margin:12px 0}
+.join p{color:var(--muted);margin-bottom:22px}
+.parking{margin-top:10px}
+@media (max-width:900px){.fix-list,.join{grid-template-columns:1fr}.join{gap:28px}}
+@media (max-width:560px){.stat-list li{grid-template-columns:1fr;gap:4px}.stat-list b{font-size:26px}.fix{padding:20px}}
+[hidden]{display:none!important}

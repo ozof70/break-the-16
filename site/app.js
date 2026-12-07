@@ -1,4 +1,4 @@
-/* 破局十六週 — site script (all pages) */
+/* 假期不空城 — site script (all pages) */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAGE = document.body.dataset.page;
@@ -10,36 +10,57 @@ let LANG = "zh";
 try { LANG = localStorage.getItem("lang") || ((navigator.language || "").startsWith("zh") ? "zh" : "en"); } catch {}
 
 const EN = {
-  "hero.t1": "Break", "hero.t2": "the 16", "hero.sub": "NCCU Food Street <b>×</b> Holiday Meal Buddies",
+  "hero.t1": "No Empty", "hero.t2": "Town", "hero.sub": "NCCU Food Street Holiday Revival Plan",
   "hero.lead": "Shorter semesters mean longer holidays, and the streets around NCCU go quiet. We bring people back two ways: zoo visitors spin a coupon, and students staying on campus find someone to eat with.",
   "hero.cta1": "🎡 Spin a Coupon", "hero.cta2": "🔔 Find Meal Buddies",
   "hero.s1": "min by bus, Zoo to NCCU", "hero.s2": "local shops around NCCU", "hero.s3": "group-size deal modes",
   "road.zoo": "🦁 Taipei Zoo", "road.nccu": "NCCU Eats 🍜",
   "wheel.h": "Spin a Coupon", "wheel.note": "Came from the zoo QR code? Tell us how many of you there are.",
   "mode.solo.btn": "🧍 Solo", "mode.duo.btn": "👫 Pair", "mode.group.btn": "👨‍👩‍👧‍👦 Group",
-  "wheel.spin": "SPIN for a deal", "wheel.terms": "Every coupon lists its minimum spend, valid hours and party size. Final offers are subject to each shop's in-store terms.",
+  "wheel.spin": "SPIN for a deal", "wheel.terms": "Deals are worth about 10%, up to 15%, mostly as bigger portions or free extras. Each shop issues a limited number per day, and you redeem by showing the QR code. Final offers are subject to each shop's in-store terms.",
   "coupon.redeem": "Show to redeem", "coupon.map": "🚌 Getting there", "coupon.again": "Spin again", "coupon.stamp": "REDEEMED",
-  "coupon.transit": "<b>Taipei Zoo to NCCU</b>: take a bus toward 「政大 NCCU」 from the stops near the zoo, about 10 minutes, and get off at the NCCU stop. The food street is a short walk away. Check Taipei e-bus for live routes.",
+  "coupon.transit": "<b>Taipei Zoo to NCCU</b>: from the stops near Taipei Zoo station, take a bus toward NCCU (政大). It's about 10 minutes to the NCCU stop, and the food street is a short walk away. About 30 minutes round trip. Check the Taipei e-bus app for live routes.", "coupon.parking": "<b>Driving?</b> Parking around the food street is limited, especially on weekends, so the bus is the easier option. A parking guide is on the way.",
   "next.bell.k": "Holiday buddies", "next.bell": "Meal Bell", "next.shops.k": "Around NCCU", "next.shops": "Shops", "next.about.k": "Who we are", "next.about": "About Us",
   "why.k": "Why we do this", "why.h": "Why we're doing this",
   "why.lead": "Semesters went from 18 weeks to 16. Holidays start earlier and last longer. For students that's freedom; for the shops on Zhinan Road it's weeks of empty tables.",
   "why.c1h": "A new calendar", "why.c1p": "Universities moved to 16-week semesters, so students leave earlier and breaks keep getting longer.",
-  "why.c2h": "One kind of customer", "why.c2p": "Business around NCCU runs almost entirely on students. When they leave, the whole street goes quiet.",
-  "why.c3h": "Shops are struggling", "why.c3p": "Some shops lose close to 60% of their revenue over the holidays, and a few are thinking about closing.",
+  "why.c2h": "One kind of customer", "why.c2p": "Business around NCCU depends heavily on students. When the long breaks start, the crowds disappear and the whole street goes quiet.",
+  "why.c3h": "Shops are struggling", "why.c3p": "The shops we interviewed lose about 36% of their revenue on average over the holidays, worst at dinner, and some risk closing.",
   "why.q": "“We didn't want to just wait for the semester.”", "why.qs": "Instead of waiting for crowds to return, we bring them in.",
   "why.t1tag": "Bring people in", "why.t1h": "Taipei Zoo × NCCU<br>Spin-a-Coupon", "why.t1p": "The zoo is ten minutes away by bus, but food options inside are limited. Visitors spin a deal sized to their group and come to NCCU for a proper meal.", "why.t1btn": "Try the wheel",
-  "why.t2tag": "Keep people here", "why.t2h": "Meal Bell<br>Holiday Buddies", "why.t2p": "Students and international students who stay on campus often skip going out because they have no one to eat with. We match you by time, budget, taste and group size, so shared dishes are back on the table.", "why.t2btn": "Find a buddy",
-  "why.goal": "Good for everyone", "why.g1h": "Shops", "why.g1p": "Steady customers during the holidays, and new faces beyond students.", "why.g2h": "Diners", "why.g2p": "Visitors eat well for less; students don't have to eat alone.", "why.g3h": "Community", "why.g3p": "Connecting tourism and campus life keeps the neighborhood lively all year.",
+  "why.t2tag": "Keep people here", "why.t2h": "Meal Bell<br>Holiday Buddies", "why.t2p": "Students and international students who stay on campus often skip going out because they have no one to eat with. We match you by time, budget, taste and group size, so two or more of you can share family-style dishes.", "why.t2btn": "Find a buddy",
+  "why.goal": "Smoother holiday crowds, good for everyone", "why.g1h": "Shops", "why.g1p": "Steady customers during the holidays, and new faces beyond students.", "why.g2h": "Diners", "why.g2p": "Visitors eat well for less; students don't have to eat alone.", "why.g3h": "Community", "why.g3p": "Connecting tourism and campus life keeps the neighborhood lively all year.",
   "bell.k": "Holiday Meal Buddies", "bell.h": "Meal Bell", "bell.lead": "Staying on campus, studying abroad, or craving dishes that are hard to order alone? Ring the bell and we'll fill the table.",
   "bell.nick": "Nickname", "bell.nickph": "What should we call you?", "bell.contact": "Contact", "bell.contactph": "LINE ID or email",
   "bell.date": "Date", "bell.who": "I am", "bell.who1": "NCCU student", "bell.who2": "International student", "bell.who3": "Local resident", "bell.who4": "Other",
   "bell.time": "Time", "bell.t1": "Lunch 12:00", "bell.t2": "Tea 15:00", "bell.t3": "Dinner 18:30", "bell.budget": "Budget / person",
   "bell.pref": "Food preference", "bell.p0": "Anything", "bell.p1": "Chinese", "bell.p2": "Western", "bell.p3": "International", "bell.p4": "Vegetarian",
-  "bell.ppl": "Group size", "bell.consent": "I agree that Break the 16 may collect the information above under Taiwan's Personal Data Protection Act, only for matching and notifying me, and delete it after the event.",
+  "bell.ppl": "Group size", "bell.consent": "I agree that No Empty Town may collect the information above under Taiwan's Personal Data Protection Act, only for matching and notifying me, and delete it after the event.",
   "bell.submit": "Ring the bell", "bell.empty": "Fill in your preferences and ring the bell.<br>We'll match you by time, budget and taste.",
   "bell.rulesh": "Safety first", "bell.r1h": "Meet in public", "bell.r1p": "First meetups always happen at partner shops or other public venues.", "bell.r2h": "Flexible cancellation", "bell.r2p": "Cancel free up to 3 hours before. We'll let you know if a group doesn't fill.", "bell.r3h": "We're reachable", "bell.r3p": "Questions or concerns? Reach us through the contact details on the About page.",
   "shops.k": "Partner Shops", "shops.h": "Shops around NCCU", "shops.lead": "From Zhinan Rd to Wanshou Rd and Xinguang Rd: flavors students have loved for years. Tap a shop to see deals for every group size.", "shops.note": "Final offers are subject to each shop's in-store terms.",
   "f.all": "All", "f.cn": "Chinese", "f.west": "Western", "f.brunch": "Brunch / Sweets", "f.intl": "International",
+  "why.vh": "We asked first", "why.vlead": "Before building anything, we interviewed 5 visitors at Taipei Zoo and talked with 5 shops around NCCU.",
+  "why.v1tag": "Zoo visitors", "why.v1h": "Deals get people interested. Getting there is the hurdle.",
+  "why.v1a": "would come to NCCU for a meal (3 of 5), all because of the deal, and they prefer straight discounts.", "why.v1bn": "3.4/5", "why.v1b": "average willingness to make the trip.",
+  "why.v1c": "mentioned transport, time or parking. The round trip has to be worth the deal.",
+  "why.v2tag": "Local shops", "why.v2h": "The holiday slump is real, and they're ready to try",
+  "why.v2an": "~36%", "why.v2a": "average holiday revenue drop, worst at dinner. 4 shops said yes to partnering.",
+  "why.v2bn": "~10%", "why.v2b": "deal size shops can accept, up to 15%. Shops prefer bigger portions, while visitors prefer discounts.",
+  "why.v2cn": "8 tables", "why.v2c": "is all the group seating 5 shops have between them, so matches have to fit.",
+  "why.vnote": "Small samples. Figures are stated intentions and estimates, used only to refine our plan.",
+  "why.fh": "What we changed after listening",
+  "why.f1k": "Visitors want to know how to get there", "why.f1": "Coupons now show the bus route and round-trip time",
+  "why.f2k": "Visitors asked about parking", "why.f2": "We're putting together parking info for the area",
+  "why.f3k": "A deal has to be worth the trip", "why.f3": "Deals sit around 10%, up to 15%, and we're testing discounts against bigger portions",
+  "why.f4k": "Saying yes isn't the same as showing up", "why.f4": "We start with a small pilot and verify every visit by QR code",
+  "team.h": "A seven-person project team", "team.lead": "A flat structure: one project lead coordinates four groups directly. We meet weekly and track redemption, visit and group-fill rates.",
+  "team.lead1": "Project lead", "team.lead1s": "Planning and coordination",
+  "team.g1": "Tech ×2", "team.g1s": "Wheel, matching and redemption system", "team.g2": "Shop partnerships ×1", "team.g2s": "Working with shops on deals",
+  "team.g3": "Zoo outreach ×1", "team.g3s": "Promotion at the zoo and in Muzha", "team.g4": "Community ×2", "team.g4s": "Social media and support",
+  "join.tag": "For shops", "join.h": "Become a partner shop", "join.p": "Bring in customers over the holidays. Redemption is a single QR scan with no extra work, and coupons are capped by how many guests you can serve each day, so you're never swamped.",
+  "join.btn": "Talk to us about partnering", "join.s1n": "~$204", "join.s1": "average spend per guest", "join.s2n": "~$94", "join.s2": "extra income per visiting guest", "join.s3": "platform fee, the rest stays with the shop",
+  "join.note": "Projected figures. Real results will come from a small pilot.",
   "about.k": "About Us", "about.h": "About Us", "about.lead": "We're a small team from <b>National Chengchi University</b>.",
   "about.p1": "We're students who have eaten more meals on Zhinan Road than we can count. When the 16-week calendar arrived, we watched familiar shops go quiet one by one over the long breaks, and decided to do something about it.",
   "about.p2": "The idea is simple: get zoo visitors to ride ten more minutes for a meal at NCCU, and make sure students staying on campus don't eat alone. When the street comes alive again, so does our everyday life.",
@@ -51,11 +72,11 @@ const EN = {
 const JS = {
   zh: {
     "nav.home": "轉盤優惠", "nav.why": "為什麼做這個", "nav.bell": "心動鈴", "nav.shops": "合作店家", "nav.about": "關於我們", "nav.cta": "立即轉一轉", "nav.menu": "選單",
-    "foot.tag": "讓政大商圈的假期也熱鬧。", "foot.links": "頁面", "foot.contact": "聯繫", "foot.copy": "© 2026 破局十六週・國立政治大學",
+    "foot.tag": "讓政大商圈的假期也熱鬧。", "foot.links": "頁面", "foot.contact": "聯繫", "foot.copy": "© 2026 假期不空城・國立政治大學",
     "mode.solo": "一人模式", "mode.duo": "二人模式", "mode.group": "多人模式",
     "mode.solo.d": "獨自用餐：個人套餐優惠、主餐加購、飲品或配菜升級。", "mode.duo.d": "朋友、情侶、兩位家人：雙人套餐、分享小菜、雙人加購優惠。", "mode.group.d": "三人以上朋友或家庭：多人分享餐、滿額贈品、指定合菜組合。",
     "min.solo": "最低消費 $150", "min.duo": "最低消費 $300", "min.group": "最低消費 $500", "ppl.solo": "限 1 人", "ppl.duo": "限 2 人同行", "ppl.group": "3 人以上",
-    "r.hours": "平日 11:00–17:00 適用", "r.nostack": "不可與其他優惠併用", "r.exp": "領取後 7 日內有效",
+    "r.hours": "平日 11:00–17:00 適用", "r.nostack": "不可與其他優惠併用", "r.exp": "領取後 7 日內有效", "r.limit": "每日限量，出示 QR Code 核銷",
     "spinning": "轉動中…", "hours": "營業", "redeemed": "核銷成功！祝用餐愉快 🙌", "redeemDone": "✓ 已核銷",
     "deals": "各人數優惠", "goWheel": "去轉盤試手氣",
     "need.nick": "請填寫暱稱", "need.contact": "請填寫聯絡方式", "need.date": "請選擇用餐日期", "need.consent": "請勾選個資同意", "min2": "最少 2 人成團", "max8": "單團上限 8 人",
@@ -67,11 +88,11 @@ const JS = {
   },
   en: {
     "nav.home": "Spin", "nav.why": "Why", "nav.bell": "Meal Bell", "nav.shops": "Shops", "nav.about": "About", "nav.cta": "Spin now", "nav.menu": "Menu",
-    "foot.tag": "Keeping NCCU's food street lively, even on holidays.", "foot.links": "Pages", "foot.contact": "Contact", "foot.copy": "© 2026 Break the 16 · National Chengchi University",
+    "foot.tag": "Keeping NCCU's food street lively, even on holidays.", "foot.links": "Pages", "foot.contact": "Contact", "foot.copy": "© 2026 No Empty Town · National Chengchi University",
     "mode.solo": "Solo", "mode.duo": "Pair", "mode.group": "Group",
     "mode.solo.d": "Dining alone: set-meal deals, add-ons, drink or side upgrades.", "mode.duo.d": "Friends, couples, two family members: combo meals, shared sides, add-on deals for two.", "mode.group.d": "Three or more: sharing platters, spend-and-get gifts, family-style combos.",
     "min.solo": "Min. spend $150", "min.duo": "Min. spend $300", "min.group": "Min. spend $500", "ppl.solo": "1 person", "ppl.duo": "2 people", "ppl.group": "3+ people",
-    "r.hours": "Weekdays 11:00–17:00", "r.nostack": "Can't combine with other offers", "r.exp": "Valid 7 days",
+    "r.hours": "Weekdays 11:00–17:00", "r.nostack": "Can't combine with other offers", "r.exp": "Valid 7 days", "r.limit": "Limited per day · redeem with QR code",
     "spinning": "Spinning…", "hours": "Open", "redeemed": "Redeemed! Enjoy your meal 🙌", "redeemDone": "✓ Redeemed",
     "deals": "Deals by group size", "goWheel": "Try the wheel",
     "need.nick": "Please enter a nickname", "need.contact": "Please enter your contact", "need.date": "Please pick a date", "need.consent": "Please agree to the data notice", "min2": "Groups need at least 2", "max8": "Max 8 per group",
@@ -89,9 +110,9 @@ const t = (k) => JS[LANG][k] ?? JS.zh[k] ?? k;
    ========================================================= */
 const SHOPS = [
   { id: "waffle", zh: "小木屋鬆餅 政大店", en: "Xiaomuwu Waffles (NCCU)", cat: "早午餐", icon: "🧇", color: "#F6C453", addr: ["政大商圈・指南路二段", "Zhinan Rd Sec. 2"], hours: "10:00–21:00",
-    deals: { solo: ["鹹鬆餅＋飲品 折 $30", "$30 off savory waffle + drink"], duo: ["雙人鬆餅分享組 9 折", "10% off waffle set for two"], group: ["滿 $600 送招牌甜鬆餅", "Free signature waffle over $600"] } },
+    deals: { solo: ["鹹鬆餅加點飲品 免費升級大杯", "Free large drink with a savory waffle"], duo: ["雙人鬆餅分享組 9 折", "10% off waffle set for two"], group: ["滿 $600 送招牌甜鬆餅", "Free signature waffle over $600"] } },
   { id: "juicy", zh: "Juicy Bun Burger", en: "Juicy Bun Burger", cat: "西式", icon: "🍔", color: "#E76F51", addr: ["政大校門口前", "Across from NCCU main gate"], hours: "11:00–21:00",
-    deals: { solo: ["主餐加購薯條 半價", "Half-price fries with a main"], duo: ["雙人堡＋分享薯條 折 $60", "$60 off two burgers + fries"], group: ["4 人以上送洋蔥圈拼盤", "Free onion ring platter for 4+"] } },
+    deals: { solo: ["主餐加購薯條 半價", "Half-price fries with a main"], duo: ["點兩份堡 送分享薯條", "Free sharing fries with two burgers"], group: ["4 人以上送洋蔥圈拼盤", "Free onion ring platter for 4+"] } },
   { id: "libai", zh: "李白 Breakfast × Coffee", en: "Li Bai Breakfast × Coffee", cat: "早午餐", icon: "☕", color: "#A8DADC", addr: ["政大周邊・萬壽路", "Wanshou Rd, near NCCU"], hours: "07:30–15:00",
     deals: { solo: ["早午餐飲品升級大杯", "Free large drink upgrade"], duo: ["雙人早午餐套餐 85 折", "15% off brunch for two"], group: ["分享盤 滿 $800 折 $100", "$100 off platters over $800"] } },
   { id: "minzhong", zh: "敏忠小吃", en: "Minzhong Eatery", cat: "中式", icon: "🍳", color: "#F4A261", addr: ["政大側門斜對面", "Opposite NCCU side gate"], hours: "11:00–20:30",
@@ -103,9 +124,9 @@ const SHOPS = [
   { id: "shousiyi", zh: "首思義", en: "Shousiyi Noodles", cat: "中式", icon: "🍜", color: "#BDE0FE", addr: ["政大公車站旁", "Next to NCCU bus stop"], hours: "11:00–20:00",
     deals: { solo: ["意麵 加大不加價", "Free large noodles"], duo: ["兩碗麵送一盤滷味", "Free braised snacks with two bowls"], group: ["多人滷味拼盤 85 折", "15% off group braised platter"] } },
   { id: "hulu", zh: "呼嚕小酒館", en: "Hulu Bistro", cat: "西式", icon: "🍷", color: "#CDB4DB", addr: ["指南路二段 106 號", "No. 106, Zhinan Rd Sec. 2"], hours: "14:00–24:00",
-    deals: { solo: ["下午茶套餐 折 $40", "$40 off afternoon tea set"], duo: ["雙人下午茶 9 折", "10% off tea for two"], group: ["分享餐 滿 $1200 送甜點", "Free dessert over $1,200"] } },
+    deals: { solo: ["下午茶套餐 飲品免費升級", "Free drink upgrade with afternoon tea"], duo: ["雙人下午茶 9 折", "10% off tea for two"], group: ["分享餐 滿 $1200 送甜點", "Free dessert over $1,200"] } },
   { id: "bangkok", zh: "小曼谷 泰式料理", en: "Little Bangkok Thai", cat: "異國", icon: "🌶️", color: "#90BE6D", addr: ["政大商圈", "Near NCCU"], hours: "11:30–21:00",
-    deals: { solo: ["打拋豬飯 送泰式奶茶", "Free Thai tea with basil pork rice"], duo: ["雙人套餐 折 $50", "$50 off set for two"], group: ["合菜 3 道以上送月亮蝦餅", "Free shrimp cake with 3+ dishes"] } },
+    deals: { solo: ["打拋豬飯 送泰式奶茶", "Free Thai tea with basil pork rice"], duo: ["雙人套餐 送泰式奶茶一杯", "Free Thai tea with a set for two"], group: ["合菜 3 道以上送月亮蝦餅", "Free shrimp cake with 3+ dishes"] } },
   { id: "arirang", zh: "阿里郎韓國小吃", en: "Arirang Korean", cat: "異國", icon: "🍲", color: "#F28482", addr: ["政大商圈", "Near NCCU"], hours: "11:00–21:00",
     deals: { solo: ["石鍋拌飯 送小菜", "Free side with bibimbap"], duo: ["部隊鍋雙人份 9 折", "10% off army stew for two"], group: ["4 人以上部隊鍋加料免費", "Free stew toppings for 4+"] } },
   { id: "mcd", zh: "麥當勞 政大店", en: "McDonald's NCCU", cat: "西式", img: "assets/mcd.png", color: "#FFE08A", addr: ["指南路二段", "Zhinan Rd Sec. 2"], hours: "24h",
@@ -128,7 +149,7 @@ function renderChrome() {
   const links = [["index.html#wheel", "nav.home", "home"], ["why.html", "nav.why", "why"], ["bell.html", "nav.bell", "bell"], ["shops.html", "nav.shops", "shops"], ["about.html", "nav.about", "about"]];
   $("#hdr").innerHTML = `
   <header class="nav" id="nav">
-    <a href="index.html" class="brand"><span class="dots"><i></i><i></i></span>${LANG === "en" ? "Break the 16" : "破局十六週"}</a>
+    <a href="index.html" class="brand"><span class="dots"><i></i><i></i></span>${LANG === "en" ? "No Empty Town" : "假期不空城"}</a>
     <nav class="links" id="links">${links.map(([h, k, p]) => `<a href="${h}" class="${PAGE === p ? "on" : ""}">${t(k)}</a>`).join("")}</nav>
     <button class="lang" id="langBtn" aria-label="Language"><span class="${LANG === "zh" ? "on" : ""}">中</span><span class="${LANG === "en" ? "on" : ""}">EN</span></button>
     <a class="btn btn-ink btn-sm nav-cta" href="index.html#wheel">${t("nav.cta")}</a>
@@ -137,7 +158,7 @@ function renderChrome() {
   $("#ftr").innerHTML = `
   <footer class="foot">
     <div class="foot-grid">
-      <div><a href="index.html" class="brand big"><span class="dots"><i></i><i></i></span>${LANG === "en" ? "Break the 16" : "破局十六週"}</a><p class="foot-tag">${t("foot.tag")}</p></div>
+      <div><a href="index.html" class="brand big"><span class="dots"><i></i><i></i></span>${LANG === "en" ? "No Empty Town" : "假期不空城"}</a><p class="foot-tag">${t("foot.tag")}</p></div>
       <div><small>${t("foot.links")}</small>${links.map(([h, k]) => `<a href="${h}">${t(k)}</a>`).join("")}</div>
       <div><small>${t("foot.contact")}</small><span>${LANG === "en" ? "Hsiao Chih-Hung" : "蕭志紘"}</span><a href="tel:0905116999">0905-116-999</a></div>
     </div>
@@ -281,7 +302,7 @@ function initHome() {
     $("#cMode").textContent = t("mode." + mode); $("#cShop").textContent = nm(s);
     $("#cAddr").textContent = `${L(s.addr)}・${t("hours")} ${s.hours}`;
     $("#cOffer").textContent = L(s.deals[mode]);
-    $("#cRules").innerHTML = [t("min." + mode), t("ppl." + mode), t("r.hours"), t("r.nostack"), t("r.exp")].map((r) => `<li>${r}</li>`).join("");
+    $("#cRules").innerHTML = [t("min." + mode), t("ppl." + mode), t("r.hours"), t("r.nostack"), t("r.exp"), t("r.limit")].map((r) => `<li>${r}</li>`).join("");
     $("#cCode").textContent = code;
     if (!fresh) return;
     $("#qr").innerHTML = Array.from({ length: 169 }, (_, i) => {
