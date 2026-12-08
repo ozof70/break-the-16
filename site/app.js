@@ -37,7 +37,7 @@ const EN = {
   "bell.pref": "Food preference", "bell.p0": "Anything", "bell.p1": "Chinese", "bell.p2": "Western", "bell.p3": "International", "bell.p4": "Vegetarian",
   "bell.ppl": "Group size", "bell.consent": "I agree that No Empty Town may collect the information above under Taiwan's Personal Data Protection Act, only for matching and notifying me, and delete it after the event.",
   "bell.submit": "Ring the bell", "bell.empty": "Fill in your preferences and ring the bell.<br>We'll match you by time, budget and taste.",
-  "bell.rulesh": "Safety first", "bell.r1h": "Meet in public", "bell.r1p": "First meetups always happen at partner shops or other public venues.", "bell.r2h": "Flexible cancellation", "bell.r2p": "Cancel free up to 3 hours before. We'll let you know if a group doesn't fill.", "bell.r3h": "We're reachable", "bell.r3p": "Questions or concerns? Reach us through the contact details on the About page.",
+  "bell.rulesh": "Safety first", "bell.r1h": "Meet in public", "bell.r1p": "First meetups always happen at partner shops or other public venues.", "bell.r2h": "Flexible cancellation", "bell.r2p": "Cancel free up to 3 hours before. We remind everyone the day before and fill no-shows from a waitlist; if a group doesn't fill, we let you know.", "bell.r3h": "Your data, kept minimal", "bell.r3p": "We only ask for what matching needs and delete it after the event. Questions or reports? Reach us via the About page.",
   "shops.k": "Partner Shops", "shops.h": "Shops around NCCU", "shops.lead": "From Zhinan Rd to Wanshou Rd and Xinguang Rd: flavors students have loved for years. Tap a shop to see deals for every group size.", "shops.note": "Final offers are subject to each shop's in-store terms.",
   "f.all": "All", "f.cn": "Chinese", "f.west": "Western", "f.brunch": "Brunch / Sweets", "f.intl": "International",
   "why.vh": "We asked first", "why.vlead": "Before building anything, we interviewed 5 visitors at Taipei Zoo and talked with 5 shops around NCCU.",
@@ -58,9 +58,22 @@ const EN = {
   "team.lead1": "Project lead", "team.lead1s": "Planning and coordination",
   "team.g1": "Tech ×2", "team.g1s": "Wheel, matching and redemption system", "team.g2": "Shop partnerships ×1", "team.g2s": "Working with shops on deals",
   "team.g3": "Zoo outreach ×1", "team.g3s": "Promotion at the zoo and in Muzha", "team.g4": "Community ×2", "team.g4s": "Social media and support",
-  "join.tag": "For shops", "join.h": "Become a partner shop", "join.p": "Bring in customers over the holidays. Redemption is a single QR scan with no extra work, and coupons are capped by how many guests you can serve each day, so you're never swamped.",
+  "join.tag": "For shops", "join.h": "Become a partner shop", "join.p": "Bring in customers over the holidays. You choose the deal and the minimum spend, and can limit it to weekday off-peak hours so regulars aren't affected. Redemption is a single QR scan that skips the till, and coupons are capped by how many extra guests you can serve each day.",
   "join.btn": "Talk to us about partnering", "join.s1n": "~$204", "join.s1": "average spend per guest", "join.s2n": "~$94", "join.s2": "extra income per visiting guest", "join.s3": "platform fee, the rest stays with the shop",
   "join.note": "Projected figures. Real results will come from a small pilot.",
+  "why.eh": "A conservative estimate: how many people?", "why.elead": "Based on Taipei Zoo's visitor numbers in normal years, assuming only 1% of visitors scan for a coupon, 15% of them actually come, and groups average 2.5 people:",
+  "why.e1k": "Winter break", "why.e1": "~2,220 people", "why.e2k": "Summer break", "why.e2": "~1,901 people",
+  "why.e3k": "Per year", "why.e3": "~4,121 guests", "why.e3s": "At about NT$204 per person, roughly NT$750,000 in sales for the area",
+  "why.enote": "Average spend is estimated from the menus of 11 different restaurants around NCCU, about NT$85–330 per person. These are projections, to be corrected with pilot data.",
+  "why.mh": "How we'll know it works", "why.mlead": "No guessing. The pilot sets a baseline from redemption records, then we review weekly with green, yellow and red lights:",
+  "why.m1h": "Redemption rate", "why.m1p": "Of the people who got a coupon, how many came to eat.",
+  "why.m2h": "Visit conversion", "why.m2p": "Of the people who spun the wheel, how many walked into a shop.",
+  "why.m3h": "Group fill and turnout", "why.m3p": "Of the Meal Bell tables, how many filled up and showed up.",
+  "why.m4h": "Capacity use", "why.m4p": "How much of each shop's spare capacity gets used. If it's too full, we bring in more shops.",
+  "why.m5h": "Shop retention", "why.m5p": "Whether shops want to keep going next season.",
+  "why.m6h": "Satisfaction and return visits", "why.m6p": "Whether diners come back within 30 days.",
+  "why.lg": "Green", "why.lgp": "On target: keep going and note what worked", "why.ly": "Yellow", "why.lyp": "Improvement plan by next week", "why.lr": "Red", "why.lrp": "Correct course: scale down, pivot or scale up",
+  "join.s4n": "~NT$387k", "join.s4": "extra profit per year across partner shops",
   "about.k": "About Us", "about.h": "About Us", "about.lead": "We're a small team from <b>National Chengchi University</b>.",
   "about.p1": "We're students who have eaten more meals on Zhinan Road than we can count. When the 16-week calendar arrived, we watched familiar shops go quiet one by one over the long breaks, and decided to do something about it.",
   "about.p2": "The idea is simple: get zoo visitors to ride ten more minutes for a meal at NCCU, and make sure students staying on campus don't eat alone. When the street comes alive again, so does our everyday life.",
@@ -77,7 +90,7 @@ const JS = {
     "mode.solo.d": "獨自用餐：個人套餐優惠、主餐加購、飲品或配菜升級。", "mode.duo.d": "朋友、情侶、兩位家人：雙人套餐、分享小菜、雙人加購優惠。", "mode.group.d": "三人以上朋友或家庭：多人分享餐、滿額贈品、指定合菜組合。",
     "min.solo": "最低消費 $150", "min.duo": "最低消費 $300", "min.group": "最低消費 $500", "ppl.solo": "限 1 人", "ppl.duo": "限 2 人同行", "ppl.group": "3 人以上",
     "r.hours": "平日 11:00–17:00 適用", "r.nostack": "不可與其他優惠併用", "r.exp": "領取後 7 日內有效", "r.limit": "每日限量，出示 QR Code 核銷",
-    "spinning": "轉動中…", "hours": "營業", "redeemed": "核銷成功！祝用餐愉快 🙌", "redeemDone": "✓ 已核銷",
+    "spinning": "轉動中…", "hours": "營業", "talked": "已訪談・有意願合作", "cur.spin": "轉！", "cur.view": "看優惠", "cur.go": "前往", "redeemed": "核銷成功！祝用餐愉快 🙌", "redeemDone": "✓ 已核銷",
     "deals": "各人數優惠", "goWheel": "去轉盤試手氣",
     "need.nick": "請填寫暱稱", "need.contact": "請填寫聯絡方式", "need.date": "請選擇用餐日期", "need.consent": "請勾選個資同意", "min2": "最少 2 人成團", "max8": "單團上限 8 人",
     "bell.ok": "叮！已收到你的心動鈴", "bell.okp": "我們正在幫你湊桌，成團後會透過 {c} 通知你時間與店家。", "bell.sum": "你的條件", "bell.sug": "符合口味的店家", "bell.more": "看所有店家", "bell.again": "再按一次", "bell.fail": "送出失敗，請稍後再試或直接聯繫我們。", "bell.sending": "叮鈴鈴…送出中",
@@ -93,7 +106,7 @@ const JS = {
     "mode.solo.d": "Dining alone: set-meal deals, add-ons, drink or side upgrades.", "mode.duo.d": "Friends, couples, two family members: combo meals, shared sides, add-on deals for two.", "mode.group.d": "Three or more: sharing platters, spend-and-get gifts, family-style combos.",
     "min.solo": "Min. spend $150", "min.duo": "Min. spend $300", "min.group": "Min. spend $500", "ppl.solo": "1 person", "ppl.duo": "2 people", "ppl.group": "3+ people",
     "r.hours": "Weekdays 11:00–17:00", "r.nostack": "Can't combine with other offers", "r.exp": "Valid 7 days", "r.limit": "Limited per day · redeem with QR code",
-    "spinning": "Spinning…", "hours": "Open", "redeemed": "Redeemed! Enjoy your meal 🙌", "redeemDone": "✓ Redeemed",
+    "spinning": "Spinning…", "hours": "Open", "talked": "Interviewed · open to partnering", "cur.spin": "Spin!", "cur.view": "Deals", "cur.go": "Go", "redeemed": "Redeemed! Enjoy your meal 🙌", "redeemDone": "✓ Redeemed",
     "deals": "Deals by group size", "goWheel": "Try the wheel",
     "need.nick": "Please enter a nickname", "need.contact": "Please enter your contact", "need.date": "Please pick a date", "need.consent": "Please agree to the data notice", "min2": "Groups need at least 2", "max8": "Max 8 per group",
     "bell.ok": "Ding! Your bell has been rung", "bell.okp": "We're putting your table together and will contact you via {c} with the time and place once the group is set.", "bell.sum": "Your request", "bell.sug": "Shops that fit your taste", "bell.more": "See all shops", "bell.again": "Ring again", "bell.fail": "Couldn't send. Please try again later or contact us directly.", "bell.sending": "Ringing…",
@@ -109,7 +122,7 @@ const t = (k) => JS[LANG][k] ?? JS.zh[k] ?? k;
    Shops — real shops around NCCU
    ========================================================= */
 const SHOPS = [
-  { id: "waffle", zh: "小木屋鬆餅 政大店", en: "Xiaomuwu Waffles (NCCU)", cat: "早午餐", icon: "🧇", color: "#F6C453", addr: ["政大商圈・指南路二段", "Zhinan Rd Sec. 2"], hours: "10:00–21:00",
+  { id: "waffle", zh: "小木屋鬆餅 政大店", en: "Xiaomuwu Waffles (NCCU)", cat: "早午餐", img: "assets/waffle.png", color: "#F6C453", addr: ["政大商圈・指南路二段", "Zhinan Rd Sec. 2"], hours: "10:00–21:00",
     deals: { solo: ["鹹鬆餅加點飲品 免費升級大杯", "Free large drink with a savory waffle"], duo: ["雙人鬆餅分享組 9 折", "10% off waffle set for two"], group: ["滿 $600 送招牌甜鬆餅", "Free signature waffle over $600"] } },
   { id: "juicy", zh: "Juicy Bun Burger", en: "Juicy Bun Burger", cat: "西式", icon: "🍔", color: "#E76F51", addr: ["政大校門口前", "Across from NCCU main gate"], hours: "11:00–21:00",
     deals: { solo: ["主餐加購薯條 半價", "Half-price fries with a main"], duo: ["點兩份堡 送分享薯條", "Free sharing fries with two burgers"], group: ["4 人以上送洋蔥圈拼盤", "Free onion ring platter for 4+"] } },
@@ -133,11 +146,23 @@ const SHOPS = [
     deals: { solo: ["超值套餐 升級中薯", "Free medium fries upgrade"], duo: ["雙人分享盒 折 $30", "$30 off sharing box"], group: ["分享餐 加贈雞塊", "Free nuggets with sharing meal"] } },
   { id: "8way", zh: "八方雲集", en: "Bafang Dumpling", cat: "中式", img: "assets/8way.png", color: "#FFD166", addr: ["政大商圈", "Near NCCU"], hours: "10:00–21:00",
     deals: { solo: ["鍋貼 10 顆送豆漿", "Free soy milk with 10 potstickers"], duo: ["雙人水餃組 折 $20", "$20 off dumplings for two"], group: ["滿 $500 送酸辣湯", "Free hot & sour soup over $500"] } },
+  { id: "xiancao", zh: "黑糖仙草剉冰", en: "Brown Sugar Grass Jelly Ice", cat: "早午餐", icon: "🍧", color: "#C9A27E", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
+    deals: { solo: ["剉冰配料 加量不加價", "Extra toppings at no charge"], duo: ["兩碗剉冰 各加一份配料", "One extra topping on each of two bowls"], group: ["3 碗以上 每碗加料免費", "Free topping on every bowl for 3+"] } },
+  { id: "apartment", zh: "小公寓咖啡廳", en: "Little Apartment Café", cat: "早午餐", icon: "🏠", color: "#D8C3A5", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
+    deals: { solo: ["平日離峰 飲品 9 折", "10% off drinks, weekday off-peak"], duo: ["第二杯 8 折", "20% off your second drink"], group: ["4 人以上整單 85 折（平日離峰）", "15% off for 4+, weekday off-peak"] } },
+  { id: "teahouse", zh: "政大茶亭", en: "NCCU Tea Pavilion", cat: "早午餐", icon: "🧋", color: "#B5E48C", addr: ["政大商圈・外帶", "Near NCCU · takeaway"], hours: ["依店家公告", "See in-store"], talked: true,
+    deals: { solo: ["每杯折 $5", "$5 off each drink"], duo: ["買 2 杯送加料", "Free add-in with 2 drinks"], group: ["買 4 杯送加料", "Free add-ins with 4 drinks"] } },
+  { id: "xiaoshang", zh: "小尚品", en: "Xiaoshangpin Hot Pot", cat: "中式", icon: "🍲", color: "#F28482", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
+    deals: { solo: ["晚餐時段 白飯／麵加量", "Extra rice or noodles at dinner"], duo: ["雙人鍋 加送蔬菜盤", "Free veggie plate with a pot for two"], group: ["4 人以上 送一盤肉", "Free plate of meat for 4+"] } },
+  { id: "mrlight", zh: "輕食先生", en: "Mr. Light Meals", cat: "西式", icon: "🥗", color: "#95D5B2", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
+    deals: { solo: ["單人套餐 9 折", "10% off a set meal"], duo: ["兩份套餐 9 折", "10% off two set meals"], group: ["3 份以上套餐 9 折", "10% off 3+ set meals"] } },
 ];
 const L = (pair) => (LANG === "en" ? pair[1] : pair[0]);
 const nm = (s) => (LANG === "en" ? s.en : s.zh);
 const CAT_EN = { 中式: "Chinese", 西式: "Western", 早午餐: "Brunch", 異國: "International" };
 const catL = (c) => (LANG === "en" ? CAT_EN[c] : c);
+const hrs = (s) => (Array.isArray(s.hours) ? L(s.hours) : s.hours);
+const talkedTag = (s) => (s.talked ? `<span class="talked">${t("talked")}</span>` : "");
 const iconHTML = (s) => (s.img ? `<img src="${s.img}" alt="" loading="lazy">` : s.icon);
 const findShop = (id) => SHOPS.find((s) => s.id === id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -300,7 +325,7 @@ function initHome() {
     const s = current, c = $("#coupon");
     $("#cIcon").innerHTML = iconHTML(s); $("#cIcon").style.background = s.color;
     $("#cMode").textContent = t("mode." + mode); $("#cShop").textContent = nm(s);
-    $("#cAddr").textContent = `${L(s.addr)}・${t("hours")} ${s.hours}`;
+    $("#cAddr").textContent = `${L(s.addr)}・${t("hours")} ${hrs(s)}`;
     $("#cOffer").textContent = L(s.deals[mode]);
     $("#cRules").innerHTML = [t("min." + mode), t("ppl." + mode), t("r.hours"), t("r.nostack"), t("r.exp"), t("r.limit")].map((r) => `<li>${r}</li>`).join("");
     $("#cCode").textContent = code;
@@ -335,8 +360,8 @@ function initShops() {
       <button class="shop" style="animation-delay:${i * 0.05}s" data-id="${s.id}">
         <div class="shop-head"><div class="shop-icon" style="background:${s.color}">${iconHTML(s)}</div>
         <div><h4>${esc(nm(s))}</h4><p class="meta">${L(s.addr)}</p></div></div>
-        <span class="cat">${catL(s.cat)}</span>
-        <p class="meta">${t("hours")} ${s.hours}</p>
+        <span class="cat">${catL(s.cat)}</span>${talkedTag(s)}
+        <p class="meta">${t("hours")} ${hrs(s)}</p>
         <div class="deal">${L(s.deals.solo)}</div>
       </button>`).join("");
   };
@@ -349,7 +374,7 @@ function initShops() {
     const card = e.target.closest(".shop"); if (!card) return;
     const s = findShop(card.dataset.id);
     $("#modalBody").innerHTML = `
-      <div class="shop-head"><div class="shop-icon" style="background:${s.color}">${iconHTML(s)}</div><div><h3>${esc(nm(s))}</h3><p class="meta">${L(s.addr)}・${t("hours")} ${s.hours}</p></div></div>
+      <div class="shop-head"><div class="shop-icon" style="background:${s.color}">${iconHTML(s)}</div><div><h3>${esc(nm(s))}</h3><p class="meta">${L(s.addr)}・${t("hours")} ${hrs(s)}</p>${talkedTag(s)}</div></div>
       <p class="modal-k">${t("deals")}</p>
       ${["solo", "duo", "group"].map((m) => `<div class="modal-deal"><span class="tag">${t("mode." + m)}</span><b>${L(s.deals[m])}</b><small>${t("min." + m)}</small></div>`).join("")}
       <a class="btn btn-ink" href="index.html#wheel" style="margin-top:18px;width:100%">${t("goWheel")}</a>`;
@@ -499,3 +524,47 @@ function initAdmin() {
 renderChrome(); applyStatic();
 $$(".reveal").forEach((el) => rev.observe(el));
 ({ home: initHome, shops: initShops, bell: initBell, about: initAbout, admin: initAdmin })[PAGE]?.();
+
+/* =========================================================
+   Custom cursor (mouse / trackpad only)
+   ========================================================= */
+(function cursor() {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dot = document.createElement("div"), ring = document.createElement("div"), lab = document.createElement("span");
+  dot.className = "cur-dot"; ring.className = "cur-ring"; ring.appendChild(lab);
+  document.body.append(dot, ring); root.classList.add("has-cursor");
+  let x = -100, y = -100, rx = -100, ry = -100;
+  const HOVER = "a,button,.chip,.shop,.seg-btn,label,summary,select,[data-go],.next,.pick,input[type=checkbox],input[type=range]";
+  const LABEL = [[".wheel-stage", "cur.spin"], [".shop", "cur.view"], [".next", "cur.go"]];
+  addEventListener("mousemove", (e) => {
+    x = e.clientX; y = e.clientY; root.classList.add("cur-on");
+    const el = e.target instanceof Element ? e.target : null;
+    const textish = el && el.closest("input[type=text],input[type=password],input[type=date],textarea");
+    root.classList.toggle("cur-text", !!textish);
+    root.classList.toggle("cur-dark", !!(el && el.closest(".sec-ink,.foot,.card.dark,.calc-total,.kicker")));
+    const lb = el && LABEL.find(([sel]) => el.closest(sel));
+    root.classList.toggle("cur-label", !!lb);
+    if (lb) lab.textContent = t(lb[1]);
+    root.classList.toggle("cur-hover", !lb && !!(el && el.closest(HOVER)));
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => root.classList.remove("cur-on"));
+  addEventListener("mousedown", (e) => {
+    root.classList.add("cur-down");
+    if (calm) return;
+    const cols = ["#111", "#FFD86B", "#FF9F80", "#9ED36A"];
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement("i"), a = (i / 8) * Math.PI * 2, d = 26 + Math.random() * 18;
+      s.className = "cur-spark"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; s.style.background = cols[i % 4];
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s); setTimeout(() => s.remove(), 650);
+    }
+  });
+  addEventListener("mouseup", () => root.classList.remove("cur-down"));
+  (function loop() {
+    rx += (x - rx) * (calm ? 1 : 0.18); ry += (y - ry) * (calm ? 1 : 0.18);
+    dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+    ring.style.translate = `${rx}px ${ry}px`;
+    requestAnimationFrame(loop);
+  })();
+})();
