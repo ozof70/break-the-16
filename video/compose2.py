@@ -40,7 +40,7 @@ CAPS = [  # (start, kicker, title, sub)
     (seg_out[3][0], "REDEEM", "Show it.\nRedeem it.", "One QR scan at the counter"),
     (seg_out[4][0], "MEAL BELL", "Never eat\nalone.", "Set time, budget and taste"),
     (seg_out[6][0], "MATCHED", "Matched\nby taste.", "A table, plus shops to try"),
-    (seg_out[7][0], "PARTNER SHOPS", "12 local\npartners.", "Every deal at a glance"),
+    (seg_out[7][0], "PARTNER SHOPS", "17 local\npartners.", "Every deal at a glance"),
 ]
 
 def src_time(t):
