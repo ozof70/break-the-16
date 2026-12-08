@@ -7,7 +7,8 @@ const PAGE = document.body.dataset.page;
    i18n — Chinese text lives in the HTML; English here.
    ========================================================= */
 let LANG = "zh";
-try { LANG = localStorage.getItem("lang") || ((navigator.language || "").startsWith("zh") ? "zh" : "en"); } catch {}
+try { const nl = (navigator.language || "").toLowerCase(); LANG = localStorage.getItem("lang") || (nl.startsWith("zh") ? "zh" : nl.startsWith("ja") ? "ja" : "en"); } catch {}
+if (!["zh", "en", "ja"].includes(LANG)) LANG = "zh";
 
 const EN = {
   "hero.t1": "No Empty", "hero.t2": "Town", "hero.sub": "NCCU Food Street Holiday Revival Plan",
@@ -19,7 +20,7 @@ const EN = {
   "mode.solo.btn": "🧍 Solo", "mode.duo.btn": "👫 Pair", "mode.group.btn": "👨‍👩‍👧‍👦 Group",
   "wheel.spin": "SPIN for a deal", "wheel.terms": "Deals are worth about 10%, up to 15%, mostly as bigger portions or free extras. Each shop issues a limited number per day, and you redeem by showing the QR code. Final offers are subject to each shop's in-store terms.",
   "coupon.redeem": "Show to redeem", "coupon.map": "🚌 Getting there", "coupon.again": "Spin again", "coupon.stamp": "REDEEMED",
-  "coupon.transit": "<b>Taipei Zoo to NCCU</b>: from the stops near Taipei Zoo station, take a bus toward NCCU (政大). It's about 10 minutes to the NCCU stop, and the food street is a short walk away. About 30 minutes round trip. Check the Taipei e-bus app for live routes.", "coupon.parking": "<b>Driving?</b> Parking around the food street is limited, especially on weekends, so the bus is the easier option. A parking guide is on the way.",
+  "coupon.transit": "<b>Taipei Zoo to NCCU</b>: leave MRT Taipei Zoo station by Exit 1, cross the street, and take bus 236區, 237, 282 or 棕3 (Brown 3) from the shelter on the right. About 10 minutes to the NCCU (政大) stop, right by the food street. About 30 minutes round trip.", "coupon.parking": "<b>Driving?</b> Parking on the NCCU campus (Dah Hsian Library lot) is free for the first hour. Street parking is scarce, so the bus is easier.",
   "next.bell.k": "Holiday buddies", "next.bell": "Meal Bell", "next.shops.k": "Around NCCU", "next.shops": "Shops", "next.about.k": "Who we are", "next.about": "About Us",
   "why.k": "Why we do this", "why.h": "Why we're doing this",
   "why.lead": "Semesters went from 18 weeks to 16. Holidays start earlier and last longer. For students that's freedom; for the shops on Zhinan Road it's weeks of empty tables.",
@@ -51,7 +52,7 @@ const EN = {
   "why.vnote": "Small samples. Figures are stated intentions and estimates, used only to refine our plan.",
   "why.fh": "What we changed after listening",
   "why.f1k": "Visitors want to know how to get there", "why.f1": "Coupons now show the bus route and round-trip time",
-  "why.f2k": "Visitors asked about parking", "why.f2": "We're putting together parking info for the area",
+  "why.f2k": "Visitors asked about parking", "why.f2": "A Getting Here page with bus routes, parking and Google Maps",
   "why.f3k": "A deal has to be worth the trip", "why.f3": "Deals sit around 10%, up to 15%, and we're testing discounts against bigger portions",
   "why.f4k": "Saying yes isn't the same as showing up", "why.f4": "We start with a small pilot and verify every visit by QR code",
   "team.h": "A seven-person project team", "team.lead": "A flat structure: one project lead coordinates four groups directly. We meet weekly and track redemption, visit and group-fill rates.",
@@ -74,6 +75,30 @@ const EN = {
   "why.m6h": "Satisfaction and return visits", "why.m6p": "Whether diners come back within 30 days.",
   "why.lg": "Green", "why.lgp": "On target: keep going and note what worked", "why.ly": "Yellow", "why.lyp": "Improvement plan by next week", "why.lr": "Red", "why.lrp": "Correct course: scale down, pivot or scale up",
   "join.s4n": "~NT$387k", "join.s4": "extra profit per year across partner shops",
+  "an.k": "Data Analysis", "an.h": "Data Analysis", "an.lead": "A few charts on the holiday slump around NCCU.",
+  "an.s1": "How big is the problem", "an.c1": "Holiday revenue drop", "an.c1s": "5 shops around NCCU", "an.c1n": "The dashed line marks the ~36% average. Evenings drop the most.",
+  "an.h1": "average holiday revenue drop", "an.h2": "shops clearly willing to partner",
+  "an.s2": "What visitors think", "an.c2": "Would visitors come?", "an.c2s": "1 = no way, 5 = definitely", "an.c2n": "Deals get people interested; getting there is the hurdle.",
+  "an.c3": "A gap in what each side wants", "an.g1": "willing visitors prefer a straight discount", "an.g2": "shops prefer bigger portions or free extras", "an.g3": "Extras usually cost a shop less than a price cut, but may attract fewer people. The pilot will compare real redemption rates for both before choosing.",
+  "an.s3": "From the zoo to the table (winter break)", "an.s3n": "Conservative assumptions; people drop off at every step.",
+  "an.f1": "zoo visits in winter break", "an.f2": "scan for a coupon", "an.f3": "groups actually visit", "an.f4": "guests",
+  "an.fn": "Summer break, with 507,000 visits, gives about 1,901 more, so about 4,121 guests a year. Visit numbers are Taipei Zoo's averages for normal years, excluding the pandemic.",
+  "an.s4": "Where a guest's NT$204 goes", "an.c4s": "Average spend estimated from the menus of 11 different restaurants around NCCU", "an.c4n": "The shop collects NT$183.6 after the 10% deal; ingredients are about 35%; the platform takes only 10% of what the shop collects. Each guest earns the shop about NT$94.",
+  "an.s5": "Over a year", "an.k1": "extra sales for the area", "an.k1v": "~NT$757k", "an.k2": "extra profit for partner shops", "an.k2v": "~NT$387k", "an.k3": "platform net profit", "an.k3v": "~NT$74k",
+  "an.k4": "platform cost", "an.k4v": "~NT$2,000", "an.k4s": "just QR posters and table stands", "an.k5": "break-even", "an.k5v": "~109 guests", "an.k5s": "2,000 ÷ NT$18.4 fee per guest", "an.k6": "website and system", "an.k6v": "NT$0", "an.k6s": "free cloud tier, volunteer team",
+  "an.kn": "The bar to start is low. The real risk is foot traffic, which is why we start with a small pilot.",
+  "an.s6": "Try your own numbers", "an.s6n": "Different assumptions, different results. Drag the sliders:", "an.sl1": "Coupon scan rate", "an.sl2": "Visit rate", "an.sl3": "People per group",
+  "an.o1": "guests per year", "an.o2": "area sales", "an.o3": "extra shop profit", "an.o4": "platform net profit",
+  "an.s7": "How much can shops handle?", "an.t0": "Shop", "an.t1": "Extra per day", "an.t2": "Group tables", "an.t3": "Preferred mode",
+  "an.r1": "Brown Sugar Grass Jelly Ice", "an.r1a": "10 groups", "an.r1c": "Pair", "an.r2": "Little Apartment Café", "an.r2a": "10 groups", "an.r2c": "Solo, pair",
+  "an.r3": "NCCU Tea Pavilion", "an.r3a": "30 cups (takeaway)", "an.r3c": "Pair, group", "an.r4": "Xiaoshangpin Hot Pot", "an.r4a": "5 tables a night", "an.r4c": "Group",
+  "an.r5": "Mr. Light Meals", "an.r5a": "8 groups", "an.r5c": "Solo", "an.r6": "Total", "an.r6a": "~33 groups + 30 cups",
+  "an.capn": "So the system caps coupons per shop by capacity. With only 8 group tables, Meal Bell matching is limited by seating.",
+  "an.s8": "SWOT", "an.sw1": "Strengths", "an.sw1p": "We know campus needs, can build digital tools, and run at very low cost.",
+  "an.sw2": "Weaknesses", "an.sw2p": "The platform isn't known yet, and shops have limited resources and seating.",
+  "an.sw3": "Opportunities", "an.sw3p": "The zoo brings steady crowds with limited food inside; most shops don't prepare before the holidays.",
+  "an.sw4": "Threats", "an.sw4p": "Travel time, competition from areas near other MRT stations, and deals squeezing shop margins.",
+  "an.src": "Interview figures and projections; real results will come from the pilot.",
   "about.k": "About Us", "about.h": "About Us", "about.lead": "We're a small team from <b>National Chengchi University</b>.",
   "about.p1": "We're students who have eaten more meals on Zhinan Road than we can count. When the 16-week calendar arrived, we watched familiar shops go quiet one by one over the long breaks, and decided to do something about it.",
   "about.p2": "The idea is simple: get zoo visitors to ride ten more minutes for a meal at NCCU, and make sure students staying on campus don't eat alone. When the street comes alive again, so does our everyday life.",
@@ -81,16 +106,161 @@ const EN = {
   "contact.tag": "Contact", "contact.h": "Partnerships, press, or any ideas", "contact.person": "Contact person", "contact.name": "Hsiao Chih-Hung (蕭志紘)", "contact.phone": "Phone", "contact.loc": "Based at", "contact.locv": "NCCU, Wenshan District, Taipei", "contact.call": "📞 Call now", "contact.copy": "Copy number",
   "admin.h": "Meal Bell Dashboard", "admin.key": "Admin key", "admin.enter": "Enter", "admin.refresh": "Refresh", "admin.csv": "Export CSV", "admin.logout": "Log out",
   "admin.byTime": "By time slot", "admin.byPref": "Food preference", "admin.byPpl": "Group size", "admin.byWho": "Who signed up", "admin.list": "Sign-ups", "admin.c.time": "Submitted", "admin.coupons": "Coupons by shop",
+  "an.k0": "guests",
+  "an.k0v": "~4,121",
+  "coupon.more": "Full directions and map",
+  "ac.k": "Getting Here",
+  "ac.h": "Getting here",
+  "ac.lead": "From Taipei Zoo to the NCCU food street: about 10 minutes by bus.",
+  "ac.b1": "🚌 Bus from the zoo",
+  "ac.b2": "🚗 Driving directions",
+  "ac.b3": "🅿️ Parking nearby",
+  "ac.t1": "Bus",
+  "ac.h1": "From MRT Taipei Zoo to the NCCU stop",
+  "ac.s1": "Take the MRT Wenhu (Brown) Line to Taipei Zoo station",
+  "ac.s2": "Leave by Exit 1, cross the street, and go to the bus shelter on the right",
+  "ac.s3": "Take any of these routes and get off at the NCCU (政大) stop",
+  "ac.r1": "South Ring Line (南環幹線)",
+  "ac.n1": "The NCCU stop is at the main gate. The food street is right across, along Zhinan Rd Sec. 2 and Wanshou Rd.",
+  "ac.t2": "Driving",
+  "ac.h2": "Parking",
+  "ac.p1": "NCCU campus parking (Dah Hsian Library lot)",
+  "ac.p2": "Free for the first hour",
+  "ac.p3": "After 1 hour, rates as posted on site",
+  "ac.p4": "About 40 car spaces, height limit 2.35 m",
+  "ac.n2": "Parking around the food street is scarce, especially on weekends, so the bus is easier. Rates as posted on site.",
+  "ac.src": "Compiled from NCCU's transport guide and parking rules. Routes and rates can change; check Google Maps or the Taipei bus app before you go.",
+};
+const JA = {
+  "hero.t1": "假期", "hero.t2": "不空城", "hero.sub": "政大商圏・長期休暇の集客活性化プロジェクト",
+  "hero.lead": "学期が短くなり、長期休暇が長くなった。学生がいなくなると、政大の商店街は一気に静かになります。私たちは二つの方法で人を呼び戻します。動物園の来園者にはルーレットでクーポンを、キャンパスに残る学生には一緒に食べる仲間を。",
+  "hero.cta1": "🎡 クーポンを回す", "hero.cta2": "🔔 ごはん仲間を探す",
+  "hero.s1": "分：動物園から政大までバスで", "hero.s2": "政大周辺の店舗", "hero.s3": "人数別の特典モード",
+  "road.zoo": "🦁 台北市立動物園", "road.nccu": "政大グルメ 🍜",
+  "wheel.h": "クーポンルーレット", "wheel.note": "動物園のQRコードから来た方は、まず人数を教えてください。",
+  "mode.solo.btn": "🧍 おひとり", "mode.duo.btn": "👫 ふたり", "mode.group.btn": "👨‍👩‍👧‍👦 グループ",
+  "wheel.spin": "SPIN・特典を引く", "wheel.terms": "特典は約1割、最大1.5割。主に増量やサービス品です。各店1日の発行数に上限があり、QRコードを見せるだけで利用できます。最終的な内容は各店の店頭表示に準じます。",
+  "coupon.redeem": "提示して使う", "coupon.map": "🚌 アクセス", "coupon.again": "もう一度回す", "coupon.stamp": "使用済み",
+  "coupon.transit": "<b>動物園から政大へ</b>：MRT動物園駅1番出口を出て道路を渡り、右手のバス停から236區・237・282・棕3などに乗車。約10分で「政大」バス停、降りてすぐ商店街です。往復約30分。", "coupon.parking": "<b>車でお越しの方へ</b>：政大学内の駐車場（達賢図書館）は1時間以内無料です。周辺は駐車スペースが少ないのでバスがおすすめです。",
+  "next.bell.k": "休暇のごはん仲間", "next.bell": "ときめきベル", "next.shops.k": "政大商店街", "next.shops": "提携店舗", "next.about.k": "私たちについて", "next.about": "チーム紹介",
+  "why.k": "Why we do this", "why.h": "なぜこれをやるのか",
+  "why.lead": "1学期が18週から16週になり、休暇は早く始まり長く続くようになりました。学生にとっては自由な時間でも、指南路のお店にとっては何週間も空席が続く期間です。",
+  "why.c1h": "学期制度の変化", "why.c1p": "大学が1学期16週制になり、学生は早く帰省し、長期休暇は年々長くなっています。",
+  "why.c2h": "客層が偏っている", "why.c2p": "政大周辺の商売は学生に大きく依存しています。長期休暇に入ると人通りが消え、街全体が静かになります。",
+  "why.c3h": "お店は苦しんでいる", "why.c3p": "取材したお店では、休暇中の売上が平均約36%減少。特に夕食時が落ち込み、閉店のリスクを抱える店もあります。",
+  "why.q": "「新学期をただ待つだけにはしたくない。」", "why.qs": "人が戻るのを待つより、自分たちで連れてくる。",
+  "why.t1tag": "外から呼び込む", "why.t1h": "動物園 × 政大商店街<br>クーポンルーレット", "why.t1p": "動物園から政大まではバスで10分。でも園内の食事の選択肢は限られています。人数に合わせた特典を引いて、政大でしっかりごはんを。", "why.t1btn": "回してみる",
+  "why.t2tag": "地元に残す", "why.t2h": "ときめきベル<br>休暇のごはん仲間", "why.t2p": "キャンパスに残る学生や留学生は、一緒に食べる人がいないと外食を諦めがちです。時間・予算・好み・人数でマッチングし、2人以上で大皿料理をシェアできます。", "why.t2btn": "仲間を探す",
+  "why.goal": "休暇中の人の波をならし、三方よしに", "why.g1h": "お店", "why.g1p": "休暇中も安定した客足と、学生以外の新しいお客さん。", "why.g2h": "お客さん", "why.g2p": "来園者はお得に食事でき、学生はひとりで食べなくて済む。", "why.g3h": "地域", "why.g3p": "観光とキャンパスの暮らしをつなぎ、一年中にぎわう街に。",
+  "bell.k": "Holiday Meal Buddies", "bell.h": "ときめきベル", "bell.lead": "キャンパスに残る人、留学生、ひとりでは頼めない大皿料理が食べたい人。条件を入れてベルを鳴らせば、テーブルを一緒に囲む仲間を探します。",
+  "bell.nick": "ニックネーム", "bell.nickph": "呼び名を教えてください", "bell.contact": "連絡先", "bell.contactph": "LINE ID またはメール",
+  "bell.date": "日付", "bell.who": "あなたは", "bell.who1": "政大の学生", "bell.who2": "留学生・交換留学生", "bell.who3": "近隣の住民", "bell.who4": "その他",
+  "bell.time": "時間帯", "bell.t1": "ランチ 12:00", "bell.t2": "ティー 15:00", "bell.t3": "ディナー 18:30", "bell.budget": "予算／1人",
+  "bell.pref": "食の好み", "bell.p0": "なんでも", "bell.p1": "中華", "bell.p2": "洋食", "bell.p3": "エスニック", "bell.p4": "ベジタリアン",
+  "bell.ppl": "希望人数", "bell.consent": "台湾の個人情報保護法に基づき、假期不空城が上記の情報をマッチングと連絡のためだけに収集し、イベント終了後に削除することに同意します。",
+  "bell.submit": "ベルを鳴らす", "bell.empty": "条件を入れてベルを鳴らしてください。<br>時間・予算・好みでごはん仲間をマッチングします。",
+  "bell.rulesh": "安心のルール", "bell.r1h": "初対面は公共の場で", "bell.r1p": "初めて会うときは、必ず提携店などの公共の場所で。", "bell.r2h": "柔軟なキャンセル", "bell.r2p": "食事の3時間前まで無料でキャンセル可能。前日にリマインドし、当日も確認。欠席者が出たらキャンセル待ちから補充し、成立しない場合はお知らせします。", "bell.r3h": "個人情報は最小限に", "bell.r3p": "マッチングに必要な情報だけをいただき、イベント終了後に削除します。質問や通報はチーム紹介ページからご連絡ください。",
+  "shops.k": "Partner Shops", "shops.h": "政大周辺のお店", "shops.lead": "指南路から萬壽路、新光路まで。学生に長年愛されてきた味です。お店をタップすると人数別の特典が見られます。", "shops.note": "特典内容は各店の店頭表示に準じます。",
+  "f.all": "すべて", "f.cn": "中華", "f.west": "洋食", "f.brunch": "ブランチ／スイーツ", "f.intl": "エスニック",
+  "why.vh": "まず、聞いてみました", "why.vlead": "作る前に、動物園で来園者5人に、政大商店街のお店5軒に話を聞きました。",
+  "why.v1tag": "動物園の来園者", "why.v1h": "特典は動機、アクセスはハードル",
+  "why.v1a": "が政大で食事したいと回答（5人中3人）。理由はすべて特典で、値引きを好みます。", "why.v1bn": "3.4点", "why.v1b": "行きたい度の平均（5点満点）。",
+  "why.v1c": "全員が交通・時間・駐車のいずれかに触れました。往復の時間に見合う特典が必要です。",
+  "why.v2tag": "商店街のお店", "why.v2h": "空洞化は事実。そして一緒に試す意欲がある",
+  "why.v2an": "約36%", "why.v2a": "休暇中の売上の平均減少幅。夕食時が最も落ち込み、4軒が協力したいと明言。",
+  "why.v2bn": "約10%", "why.v2b": "お店が受け入れられる特典の幅（最大15%）。お店は増量を、来園者は値引きを好むというズレがあります。",
+  "why.v2cn": "8卓", "why.v2c": "5軒の大人数テーブルを合わせても8卓だけ。マッチングはぴったり合わせる必要があります。",
+  "why.vnote": "サンプルは少数です。数字は口頭での意向と推定で、計画の修正にのみ使っています。",
+  "why.fh": "話を聞いて、変えた4つのこと",
+  "why.f1k": "来園者は「どう行くか」を知りたい", "why.f1": "クーポンにバスのルートと往復時間を表示",
+  "why.f2k": "来園者が駐車について質問", "why.f2": "アクセスページにバス路線・駐車場・Googleマップを掲載",
+  "why.f3k": "特典は移動時間に見合うべき", "why.f3": "特典は約1割、最大1.5割。値引きと増量のどちらが響くかを比較",
+  "why.f4k": "「行きたい」は「行った」ではない", "why.f4": "まず小規模で試し、QRコードで来店を検証",
+  "team.h": "7人のプロジェクトチーム", "team.lead": "フラットな体制で、リーダーが4つの班を直接まとめます。毎週ミーティングを行い、利用率・来店率・成立率を確認します。",
+  "team.lead1": "プロジェクトリーダー", "team.lead1s": "全体の統括と調整",
+  "team.g1": "技術開発班 ×2", "team.g1s": "ルーレット・マッチング・利用システム", "team.g2": "店舗連携班 ×1", "team.g2s": "お店との特典交渉",
+  "team.g3": "動物園広報班 ×1", "team.g3s": "動物園と木柵エリアでの宣伝", "team.g4": "コミュニティ運営班 ×2", "team.g4s": "SNS運営とサポート",
+  "join.tag": "お店の方へ", "join.h": "提携店になる", "join.p": "休暇中もお客さんが来るように。特典も最低利用額もお店が決められ、平日の空いている時間だけに限定して常連さんに影響しないようにもできます。利用はQRコードを読むだけでレジを通さず、発行数は1日に追加で受け入れられる組数で自動的に制限されます。",
+  "join.btn": "提携について相談する", "join.s1n": "約 NT$204", "join.s1": "平均客単価", "join.s2n": "約 NT$94", "join.s2": "来店1人あたりの追加利益", "join.s3": "プラットフォーム手数料、残りはすべてお店へ",
+  "join.note": "試算の数字です。実際の効果は小規模な試行で確認します。",
+  "why.eh": "控えめに見積もると、何人来る？", "why.elead": "台北市立動物園の通常年の入園者数をもとに、クーポンを受け取るのは1%だけ、そのうち実際に来店するのは15%、1組平均2.5人と仮定すると：",
+  "why.e1k": "冬休み", "why.e1": "約2,220人", "why.e2k": "夏休み", "why.e2": "約1,901人",
+  "why.e3k": "年間", "why.e3": "約4,121人のお客さん", "why.e3s": "客単価約NT$204で、商店街に約75万元の売上",
+  "why.enote": "客単価は政大周辺のタイプの異なる11店のメニューから推定（1人約NT$85〜330）。あくまで試算で、試行データで修正します。",
+  "why.mh": "本当に効果があるか、どう確かめるか", "why.mlead": "感覚には頼りません。試行期間に利用記録から基準を作り、その後は毎週、信号の色で確認します：",
+  "why.m1h": "利用率", "why.m1p": "クーポンを受け取った人のうち、実際に食べに来た人の割合。",
+  "why.m2h": "来店転換率", "why.m2p": "ルーレットを回した人のうち、お店まで来た人の割合。",
+  "why.m3h": "成立率と出席率", "why.m3p": "ときめきベルのテーブルが、どれだけ揃い、全員来たか。",
+  "why.m4h": "キャパシティ使用率", "why.m4p": "各店の追加受け入れ枠がどれだけ使われたか。いっぱいなら新しいお店を招いて分散します。",
+  "why.m5h": "継続参加率", "why.m5p": "お店が次のシーズンも続けたいかどうか。",
+  "why.m6h": "満足度とリピート", "why.m6p": "食べた人が30日以内にまた来るかどうか。",
+  "why.lg": "青信号", "why.lgp": "目標達成：継続し、うまくいった方法を記録", "why.ly": "黄信号", "why.lyp": "翌週までに改善案", "why.lr": "赤信号", "why.lrp": "修正開始：縮小・転換・拡大",
+  "join.s4n": "約38.7万元", "join.s4": "提携店全体で1年間に増える利益",
+  "an.k": "Data Analysis", "an.h": "データ分析", "an.lead": "数枚のグラフで、休暇中の商店街を。",
+  "an.s1": "問題の大きさ", "an.c1": "休暇中の売上減少", "an.c1s": "政大周辺の5店", "an.c1n": "点線は平均の約36%。夕方の落ち込みが最も大きい。",
+  "an.h1": "休暇中の売上の平均減少", "an.h2": "協力を明言したお店",
+  "an.s2": "来園者の本音", "an.c2": "来園者は来てくれる？", "an.c2s": "1は行かない、5はぜひ行く", "an.c2n": "特典は動機、アクセスはハードル。",
+  "an.c3": "特典の好みのズレ", "an.g1": "行きたい来園者は「値引き」派", "an.g2": "お店は「増量・サービス品」派", "an.g3": "サービス品は値引きよりお店の負担が小さいことが多い一方、集客力は弱いかもしれません。試行で両方の利用率を比べてから決めます。",
+  "an.s3": "動物園から食卓まで（冬休み）", "an.s3n": "控えめな仮定。各段階で人は減っていきます。",
+  "an.f1": "冬休みの入園者数", "an.f2": "クーポンを受け取る", "an.f3": "組が実際に来店", "an.f4": "人のお客さん",
+  "an.fn": "夏休み（入園者507,000人）も同様に計算すると約1,901人、年間で約4,121人。入園者数は台北市立動物園の通常年の平均で、コロナ禍の年は除外。",
+  "an.s4": "お客さん1人のNT$204の行き先", "an.c4s": "客単価は政大周辺のタイプの異なる11店のメニューから推定", "an.c4n": "お店の実収入はNT$183.6（1割の特典を差し引き後）。食材は約35%、プラットフォームは実収入の10%だけ。1人あたりお店の利益は約NT$94増えます。",
+  "an.s5": "1年で見ると", "an.k1": "商店街の売上増", "an.k1v": "約75.7万元", "an.k2": "提携店の利益増", "an.k2v": "約38.7万元", "an.k3": "プラットフォームの純利益", "an.k3v": "約7.4万元",
+  "an.k4": "プラットフォームのコスト", "an.k4v": "約2,000元", "an.k4s": "QRポスターと卓上スタンドのみ", "an.k5": "損益分岐点", "an.k5v": "約109人", "an.k5s": "2,000 ÷ 1人あたり手数料NT$18.4", "an.k6": "サイトとシステム", "an.k6v": "0元", "an.k6s": "無料クラウド、チームは無償参加",
+  "an.kn": "始めるハードルは低く、本当のリスクは客足。だからまず小規模で試します。",
+  "an.s6": "自分で動かしてみる", "an.s6n": "仮定が変われば結果も変わります。スライダーを動かしてみてください：", "an.sl1": "クーポン受取率", "an.sl2": "来店率", "an.sl3": "1組の人数",
+  "an.o1": "年間のお客さん", "an.o2": "商店街の売上", "an.o3": "お店の利益増", "an.o4": "プラットフォーム純利益",
+  "an.s7": "お店はどれだけ受け入れられる？", "an.t0": "店舗", "an.t1": "1日の追加枠", "an.t2": "大人数卓", "an.t3": "好むモード",
+  "an.r1": "黑糖仙草剉冰", "an.r1a": "10組", "an.r1c": "ふたり", "an.r2": "小公寓咖啡廳", "an.r2a": "10組", "an.r2c": "おひとり・ふたり",
+  "an.r3": "政大茶亭", "an.r3a": "30杯（テイクアウト）", "an.r3c": "ふたり・グループ", "an.r4": "小尚品", "an.r4a": "毎晩5卓", "an.r4c": "グループ",
+  "an.r5": "輕食先生", "an.r5a": "8組", "an.r5c": "おひとり", "an.r6": "合計", "an.r6a": "約33組＋30杯",
+  "an.capn": "そのためシステムは各店の受け入れ枠に応じてクーポンを自動で制限します。大人数卓は8卓だけで、ときめきベルのマッチングのボトルネックです。",
+  "an.s8": "SWOT", "an.sw1": "強み", "an.sw1p": "キャンパスのニーズを知っていて、デジタル開発ができ、コストが非常に低い。",
+  "an.sw2": "弱み", "an.sw2p": "プラットフォームの知名度がまだなく、お店のリソースと席数も限られる。",
+  "an.sw3": "機会", "an.sw3p": "動物園には安定した人出があり、園内の食事は限られる。多くのお店は休暇前の準備をしていない。",
+  "an.sw4": "脅威", "an.sw4p": "移動時間、他のMRT駅周辺の商店街との競争、特典による利益の圧迫。",
+  "an.src": "取材と試算の数字です。実際は試行結果で確認します。",
+  "about.k": "About Us", "about.h": "チーム紹介", "about.lead": "私たちは<b>国立政治大学</b>の小さなチームです。",
+  "about.p1": "指南路で数えきれないほどごはんを食べてきた学生たちです。16週制が始まってから、なじみのお店が長期休暇のたびに静かになっていくのを見て、何かしようと決めました。",
+  "about.p2": "やりたいことはシンプルです。動物園の来園者にあと10分足を延ばして政大で食事してもらうこと、そしてキャンパスに残る学生がひとりで食べなくて済むこと。街がにぎわえば、私たちの日常も戻ってきます。",
+  "about.tag1": "エリアを越えた連携", "about.tag2": "デジタルマッチング", "about.tag3": "人数別の特典", "about.tag4": "三方よし", "about.why": "なぜこれをやるのか",
+  "contact.tag": "お問い合わせ", "contact.h": "店舗提携・取材・アイデアなど", "contact.person": "担当者", "contact.name": "蕭志紘", "contact.phone": "電話", "contact.loc": "拠点", "contact.locv": "国立政治大学・台北市文山区", "contact.call": "📞 電話をかける", "contact.copy": "番号をコピー",
+  "admin.h": "ときめきベル管理画面", "admin.key": "管理キー", "admin.enter": "入る", "admin.refresh": "更新", "admin.csv": "CSVを書き出す", "admin.logout": "ログアウト",
+  "admin.byTime": "時間帯別", "admin.byPref": "食の好み", "admin.byPpl": "希望人数", "admin.byWho": "申込者の属性", "admin.list": "申込一覧", "admin.c.time": "送信日時", "admin.coupons": "店舗別クーポン",
+  "an.k0": "来店するお客さん",
+  "an.k0v": "約4,121人",
+  "coupon.more": "詳しいアクセスと地図",
+  "ac.k": "Access",
+  "ac.h": "アクセス",
+  "ac.lead": "動物園から政大の商店街まで、バスで約10分。",
+  "ac.b1": "🚌 動物園からバスで",
+  "ac.b2": "🚗 車でのルート",
+  "ac.b3": "🅿️ 近くの駐車場",
+  "ac.t1": "バス",
+  "ac.h1": "MRT動物園駅から政大バス停へ",
+  "ac.s1": "MRT文湖線（ブラウンライン）で「動物園駅」へ",
+  "ac.s2": "1番出口を出て道路を渡り、右手のバス停へ",
+  "ac.s3": "下記のいずれかの路線に乗り、「政大」で下車",
+  "ac.r1": "南環幹線",
+  "ac.n1": "政大バス停は正門前。商店街は向かいの指南路二段・萬壽路あたりで、降りてすぐです。",
+  "ac.t2": "車",
+  "ac.h2": "駐車場",
+  "ac.p1": "政大学内の駐車場（達賢図書館駐車場）",
+  "ac.p2": "1時間以内は無料",
+  "ac.p3": "1時間を超えると現地の表示どおりに課金",
+  "ac.p4": "普通車約40台、高さ制限2.35m",
+  "ac.n2": "商店街周辺は駐車スペースが少なく、休日は特に見つけにくいのでバスがおすすめです。料金は現地の表示に準じます。",
+  "ac.src": "国立政治大学の交通案内と駐車場規定をもとに作成。路線や料金は変わることがあります。お出かけ前にGoogleマップや「台北等公車」アプリでご確認ください。",
 };
 const JS = {
   zh: {
-    "nav.home": "轉盤優惠", "nav.why": "為什麼做這個", "nav.bell": "心動鈴", "nav.shops": "合作店家", "nav.about": "關於我們", "nav.cta": "立即轉一轉", "nav.menu": "選單",
+    "nav.home": "轉盤優惠", "nav.why": "為什麼做這個", "nav.analysis": "數據分析", "nav.bell": "心動鈴", "nav.shops": "合作店家", "nav.access": "交通資訊", "nav.about": "關於我們", "nav.cta": "立即轉一轉", "nav.menu": "選單",
     "foot.tag": "讓政大商圈的假期也熱鬧。", "foot.links": "頁面", "foot.contact": "聯繫", "foot.copy": "© 2026 假期不空城・國立政治大學",
     "mode.solo": "一人模式", "mode.duo": "二人模式", "mode.group": "多人模式",
     "mode.solo.d": "獨自用餐：個人套餐優惠、主餐加購、飲品或配菜升級。", "mode.duo.d": "朋友、情侶、兩位家人：雙人套餐、分享小菜、雙人加購優惠。", "mode.group.d": "三人以上朋友或家庭：多人分享餐、滿額贈品、指定合菜組合。",
     "min.solo": "最低消費 $150", "min.duo": "最低消費 $300", "min.group": "最低消費 $500", "ppl.solo": "限 1 人", "ppl.duo": "限 2 人同行", "ppl.group": "3 人以上",
     "r.hours": "平日 11:00–17:00 適用", "r.nostack": "不可與其他優惠併用", "r.exp": "領取後 7 日內有效", "r.limit": "每日限量，出示 QR Code 核銷",
-    "spinning": "轉動中…", "hours": "營業", "talked": "已訪談・有意願合作", "cur.spin": "轉！", "cur.view": "看優惠", "cur.go": "前往", "redeemed": "核銷成功！祝用餐愉快 🙌", "redeemDone": "✓ 已核銷",
+    "spinning": "轉動中…", "hours": "營業", "talked": "已訪談・有意願合作", "an.p1": "優惠讓利", "an.p2": "食材成本", "an.p3": "平台抽成", "an.p4": "店家利潤", "an.avg": "平均", "an.ppl": "人", "an.score": "分", "cur.spin": "轉！", "cur.view": "看優惠", "cur.go": "前往", "redeemed": "核銷成功！祝用餐愉快 🙌", "redeemDone": "✓ 已核銷",
     "deals": "各人數優惠", "goWheel": "去轉盤試手氣",
     "need.nick": "請填寫暱稱", "need.contact": "請填寫聯絡方式", "need.date": "請選擇用餐日期", "need.consent": "請勾選個資同意", "min2": "最少 2 人成團", "max8": "單團上限 8 人",
     "bell.ok": "叮！已收到你的心動鈴", "bell.okp": "我們正在幫你湊桌，成團後會透過 {c} 通知你時間與店家。", "bell.sum": "你的條件", "bell.sug": "符合口味的店家", "bell.more": "看所有店家", "bell.again": "再按一次", "bell.fail": "送出失敗，請稍後再試或直接聯繫我們。", "bell.sending": "叮鈴鈴…送出中",
@@ -100,13 +270,13 @@ const JS = {
     "w.student": "政大學生", "w.intl": "外籍／交換生", "w.local": "附近居民", "w.other": "其他", "persons": "人",
   },
   en: {
-    "nav.home": "Spin", "nav.why": "Why", "nav.bell": "Meal Bell", "nav.shops": "Shops", "nav.about": "About", "nav.cta": "Spin now", "nav.menu": "Menu",
+    "nav.home": "Spin", "nav.why": "Why", "nav.analysis": "Analysis", "nav.bell": "Meal Bell", "nav.shops": "Shops", "nav.access": "Getting here", "nav.about": "About", "nav.cta": "Spin now", "nav.menu": "Menu",
     "foot.tag": "Keeping NCCU's food street lively, even on holidays.", "foot.links": "Pages", "foot.contact": "Contact", "foot.copy": "© 2026 No Empty Town · National Chengchi University",
     "mode.solo": "Solo", "mode.duo": "Pair", "mode.group": "Group",
     "mode.solo.d": "Dining alone: set-meal deals, add-ons, drink or side upgrades.", "mode.duo.d": "Friends, couples, two family members: combo meals, shared sides, add-on deals for two.", "mode.group.d": "Three or more: sharing platters, spend-and-get gifts, family-style combos.",
     "min.solo": "Min. spend $150", "min.duo": "Min. spend $300", "min.group": "Min. spend $500", "ppl.solo": "1 person", "ppl.duo": "2 people", "ppl.group": "3+ people",
     "r.hours": "Weekdays 11:00–17:00", "r.nostack": "Can't combine with other offers", "r.exp": "Valid 7 days", "r.limit": "Limited per day · redeem with QR code",
-    "spinning": "Spinning…", "hours": "Open", "talked": "Interviewed · open to partnering", "cur.spin": "Spin!", "cur.view": "Deals", "cur.go": "Go", "redeemed": "Redeemed! Enjoy your meal 🙌", "redeemDone": "✓ Redeemed",
+    "spinning": "Spinning…", "hours": "Open", "talked": "Interviewed · open to partnering", "an.p1": "Deal discount", "an.p2": "Ingredients", "an.p3": "Platform fee", "an.p4": "Shop profit", "an.avg": "Average", "an.ppl": "people", "an.score": "pts", "cur.spin": "Spin!", "cur.view": "Deals", "cur.go": "Go", "redeemed": "Redeemed! Enjoy your meal 🙌", "redeemDone": "✓ Redeemed",
     "deals": "Deals by group size", "goWheel": "Try the wheel",
     "need.nick": "Please enter a nickname", "need.contact": "Please enter your contact", "need.date": "Please pick a date", "need.consent": "Please agree to the data notice", "min2": "Groups need at least 2", "max8": "Max 8 per group",
     "bell.ok": "Ding! Your bell has been rung", "bell.okp": "We're putting your table together and will contact you via {c} with the time and place once the group is set.", "bell.sum": "Your request", "bell.sug": "Shops that fit your taste", "bell.more": "See all shops", "bell.again": "Ring again", "bell.fail": "Couldn't send. Please try again later or contact us directly.", "bell.sending": "Ringing…",
@@ -114,6 +284,22 @@ const JS = {
     "a.total": "Sign-ups", "a.people": "Total diners wanted", "a.avgBudget": "Avg. budget", "a.coupons": "Coupons issued", "a.redeem": "Redemption rate", "a.updated": "Updated", "a.bad": "Wrong key", "a.err": "Couldn't load data", "a.empty": "No data yet",
     "t.lunch": "Lunch", "t.tea": "Tea", "t.dinner": "Dinner", "p.any": "Anything", "p.chinese": "Chinese", "p.western": "Western", "p.intl": "International", "p.veg": "Vegetarian",
     "w.student": "NCCU student", "w.intl": "International", "w.local": "Local", "w.other": "Other", "persons": "ppl",
+  },
+  ja: {
+    "nav.home": "ルーレット", "nav.why": "なぜやるのか", "nav.analysis": "データ分析", "nav.bell": "ときめきベル", "nav.shops": "提携店舗", "nav.access": "アクセス", "nav.about": "チーム紹介", "nav.cta": "今すぐ回す", "nav.menu": "メニュー",
+    "foot.tag": "政大の商店街を、休暇中もにぎやかに。", "foot.links": "ページ", "foot.contact": "連絡先", "foot.copy": "© 2026 假期不空城・国立政治大学",
+    "mode.solo": "おひとりモード", "mode.duo": "ふたりモード", "mode.group": "グループモード",
+    "mode.solo.d": "ひとりごはん：セットの特典、メインの追加、ドリンクやサイドのアップグレード。", "mode.duo.d": "友達・カップル・家族2人：ペアセット、シェアする小皿、ふたり向けの追加特典。", "mode.group.d": "3人以上の友達や家族：シェア料理、一定額以上のプレゼント、指定の大皿セット。",
+    "min.solo": "最低利用額 $150", "min.duo": "最低利用額 $300", "min.group": "最低利用額 $500", "ppl.solo": "1名", "ppl.duo": "2名でご来店", "ppl.group": "3名以上",
+    "r.hours": "平日 11:00–17:00", "r.nostack": "他の特典との併用不可", "r.exp": "受け取りから7日間有効", "r.limit": "1日数量限定・QRコードを提示",
+    "spinning": "回転中…", "hours": "営業", "talked": "取材済み・協力に前向き", "an.p1": "特典の値引き分", "an.p2": "食材コスト", "an.p3": "プラットフォーム手数料", "an.p4": "お店の利益", "an.avg": "平均", "an.ppl": "人", "an.score": "点", "cur.spin": "回す！", "cur.view": "特典", "cur.go": "行く", "redeemed": "利用しました！ごゆっくりどうぞ 🙌", "redeemDone": "✓ 使用済み",
+    "deals": "人数別の特典", "goWheel": "ルーレットで運試し",
+    "need.nick": "ニックネームを入力してください", "need.contact": "連絡先を入力してください", "need.date": "日付を選んでください", "need.consent": "個人情報の取り扱いに同意してください", "min2": "2人から成立します", "max8": "1グループ最大8人",
+    "bell.ok": "チリン！ベルを受け付けました", "bell.okp": "いまテーブルを集めています。成立したら {c} に日時とお店をお知らせします。", "bell.sum": "あなたの条件", "bell.sug": "好みに合うお店", "bell.more": "すべてのお店を見る", "bell.again": "もう一度鳴らす", "bell.fail": "送信できませんでした。時間をおいて再度お試しいただくか、直接ご連絡ください。", "bell.sending": "チリンチリン…送信中",
+    "copied": "0905-116-999 をコピーしました",
+    "a.total": "ベルの申込", "a.people": "希望人数の合計", "a.avgBudget": "平均予算", "a.coupons": "クーポン発行", "a.redeem": "利用率", "a.updated": "更新", "a.bad": "キーが違います", "a.err": "読み込みに失敗しました", "a.empty": "まだデータがありません",
+    "t.lunch": "ランチ", "t.tea": "ティー", "t.dinner": "ディナー", "p.any": "なんでも", "p.chinese": "中華", "p.western": "洋食", "p.intl": "エスニック", "p.veg": "ベジタリアン",
+    "w.student": "政大の学生", "w.intl": "留学生", "w.local": "近隣の住民", "w.other": "その他", "persons": "人",
   },
 };
 const t = (k) => JS[LANG][k] ?? JS.zh[k] ?? k;
@@ -157,10 +343,34 @@ const SHOPS = [
   { id: "mrlight", zh: "輕食先生", en: "Mr. Light Meals", cat: "西式", icon: "🥗", color: "#95D5B2", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
     deals: { solo: ["單人套餐 9 折", "10% off a set meal"], duo: ["兩份套餐 9 折", "10% off two set meals"], group: ["3 份以上套餐 9 折", "10% off 3+ set meals"] } },
 ];
-const L = (pair) => (LANG === "en" ? pair[1] : pair[0]);
-const nm = (s) => (LANG === "en" ? s.en : s.zh);
+const JA_TXT = {
+  "政大商圈・指南路二段": "政大商店街・指南路二段", "政大校門口前": "政大正門前", "政大周邊・萬壽路": "政大周辺・萬壽路", "政大側門斜對面": "政大通用門の斜め向かい",
+  "新光路一段 13 號": "新光路一段13号", "萬壽路 12 號": "萬壽路12号", "政大公車站旁": "政大バス停そば", "指南路二段 106 號": "指南路二段106号",
+  "政大商圈": "政大商店街", "指南路二段": "指南路二段", "依店家公告": "店頭表示に準ずる", "政大商圈・外帶": "政大商店街・テイクアウト",
+  "鹹鬆餅加點飲品 免費升級大杯": "おかずワッフル＋ドリンクでLサイズに無料アップ", "雙人鬆餅分享組 9 折": "ふたりのワッフルシェアセット10%オフ", "滿 $600 送招牌甜鬆餅": "$600以上で看板スイーツワッフルをプレゼント",
+  "主餐加購薯條 半價": "メインと一緒にポテト半額", "點兩份堡 送分享薯條": "バーガー2つでシェアポテトをプレゼント", "4 人以上送洋蔥圈拼盤": "4人以上でオニオンリング盛り合わせをプレゼント",
+  "早午餐飲品升級大杯": "ブランチのドリンクをLサイズに", "雙人早午餐套餐 85 折": "ふたりのブランチセット15%オフ", "分享盤 滿 $800 折 $100": "シェアプレート$800以上で$100引き",
+  "炒飯／蓋飯 加蛋免費": "チャーハン／丼に卵を無料追加", "兩份主餐送燙青菜": "メイン2品で青菜のおひたしをプレゼント", "合菜點糖醋魚 折 $50": "大皿の甘酢魚が$50引き",
+  "炒麵疙瘩 送例湯": "炒め麺疙瘩にスープ付き", "雙人小菜拼盤 9 折": "ふたりの小皿盛り合わせ10%オフ", "3 人以上 滿 $500 送小菜": "3人以上・$500以上で小皿をプレゼント",
+  "排骨飯 加購滷蛋 $5": "排骨飯に煮卵を$5で追加", "雙人便當 折 $20": "お弁当2つで$20引き", "5 個以上便當 95 折": "お弁当5つ以上で5%オフ",
+  "意麵 加大不加價": "意麺を大盛り無料", "兩碗麵送一盤滷味": "麺2杯で煮込みの小皿をプレゼント", "多人滷味拼盤 85 折": "グループの煮込み盛り合わせ15%オフ",
+  "下午茶套餐 飲品免費升級": "アフタヌーンセットのドリンクを無料アップグレード", "雙人下午茶 9 折": "ふたりのアフタヌーンティー10%オフ", "分享餐 滿 $1200 送甜點": "シェア料理$1200以上でデザートをプレゼント",
+  "打拋豬飯 送泰式奶茶": "ガパオライスにタイミルクティー付き", "雙人套餐 送泰式奶茶一杯": "ふたりセットでタイミルクティー1杯をプレゼント", "合菜 3 道以上送月亮蝦餅": "大皿3品以上でエビのすり身揚げをプレゼント",
+  "石鍋拌飯 送小菜": "石焼ビビンバに小皿付き", "部隊鍋雙人份 9 折": "プデチゲふたり前10%オフ", "4 人以上部隊鍋加料免費": "4人以上でプデチゲの具材追加無料",
+  "超值套餐 升級中薯": "バリューセットのポテトをMサイズに", "雙人分享盒 折 $30": "ふたりのシェアボックス$30引き", "分享餐 加贈雞塊": "シェアメニューにナゲットをプレゼント",
+  "鍋貼 10 顆送豆漿": "焼き餃子10個で豆乳をプレゼント", "雙人水餃組 折 $20": "ふたりの水餃子セット$20引き", "滿 $500 送酸辣湯": "$500以上でサンラータンをプレゼント",
+  "剉冰配料 加量不加價": "かき氷のトッピング増量無料", "兩碗剉冰 各加一份配料": "かき氷2杯にトッピングを1つずつ追加", "3 碗以上 每碗加料免費": "3杯以上で全杯トッピング追加無料",
+  "平日離峰 飲品 9 折": "平日の空いている時間はドリンク10%オフ", "第二杯 8 折": "2杯目20%オフ", "4 人以上整單 85 折（平日離峰）": "4人以上でお会計15%オフ（平日の空いている時間）",
+  "每杯折 $5": "1杯ごとに$5引き", "買 2 杯送加料": "2杯でトッピングをプレゼント", "買 4 杯送加料": "4杯でトッピングをプレゼント",
+  "晚餐時段 白飯／麵加量": "夕食時はごはん／麺の大盛り無料", "雙人鍋 加送蔬菜盤": "ふたり鍋に野菜盛りをプレゼント", "4 人以上 送一盤肉": "4人以上でお肉1皿をプレゼント",
+  "單人套餐 9 折": "おひとりセット10%オフ", "兩份套餐 9 折": "セット2つで10%オフ", "3 份以上套餐 9 折": "セット3つ以上で10%オフ",
+};
+const JA_NAME = { mcd: "マクドナルド 政大店" };
+const CAT_JA = { 中式: "中華", 西式: "洋食", 早午餐: "ブランチ", 異國: "エスニック" };
+const L = (pair) => (LANG === "en" ? pair[1] : LANG === "ja" ? JA_TXT[pair[0]] ?? pair[1] : pair[0]);
+const nm = (s) => (LANG === "en" ? s.en : LANG === "ja" ? JA_NAME[s.id] ?? s.zh : s.zh);
 const CAT_EN = { 中式: "Chinese", 西式: "Western", 早午餐: "Brunch", 異國: "International" };
-const catL = (c) => (LANG === "en" ? CAT_EN[c] : c);
+const catL = (c) => (LANG === "en" ? CAT_EN[c] : LANG === "ja" ? CAT_JA[c] : c);
 const hrs = (s) => (Array.isArray(s.hours) ? L(s.hours) : s.hours);
 const talkedTag = (s) => (s.talked ? `<span class="talked">${t("talked")}</span>` : "");
 const iconHTML = (s) => (s.img ? `<img src="${s.img}" alt="" loading="lazy">` : s.icon);
@@ -171,12 +381,12 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
    Layout: header + footer
    ========================================================= */
 function renderChrome() {
-  const links = [["index.html#wheel", "nav.home", "home"], ["why.html", "nav.why", "why"], ["bell.html", "nav.bell", "bell"], ["shops.html", "nav.shops", "shops"], ["about.html", "nav.about", "about"]];
+  const links = [["index.html#wheel", "nav.home", "home"], ["why.html", "nav.why", "why"], ["analysis.html", "nav.analysis", "analysis"], ["bell.html", "nav.bell", "bell"], ["shops.html", "nav.shops", "shops"], ["access.html", "nav.access", "access"], ["about.html", "nav.about", "about"]];
   $("#hdr").innerHTML = `
   <header class="nav" id="nav">
-    <a href="index.html" class="brand"><span class="dots"><i></i><i></i></span>${LANG === "en" ? "No Empty Town" : "假期不空城"}</a>
+    <a href="index.html" class="brand"><span class="dots"><i></i><i></i></span><span class="bt">${LANG === "en" ? "No Empty Town" : "假期不空城"}</span></a>
     <nav class="links" id="links">${links.map(([h, k, p]) => `<a href="${h}" class="${PAGE === p ? "on" : ""}">${t(k)}</a>`).join("")}</nav>
-    <button class="lang" id="langBtn" aria-label="Language"><span class="${LANG === "zh" ? "on" : ""}">中</span><span class="${LANG === "en" ? "on" : ""}">EN</span></button>
+    <div class="lang" id="langBtn" role="group" aria-label="Language">${[["zh", "中"], ["en", "EN"], ["ja", "日"]].map(([l, x]) => `<button type="button" data-l="${l}" class="${LANG === l ? "on" : ""}" aria-pressed="${LANG === l}">${x}</button>`).join("")}</div>
     <a class="btn btn-ink btn-sm nav-cta" href="index.html#wheel">${t("nav.cta")}</a>
     <button class="burger" id="burger" aria-label="${t("nav.menu")}"><span></span><span></span></button>
   </header>`;
@@ -190,19 +400,20 @@ function renderChrome() {
     <p class="foot-copy">${t("foot.copy")}</p>
   </footer>`;
   $("#burger").onclick = () => { $("#links").classList.toggle("open"); $("#burger").classList.toggle("x"); };
-  $("#langBtn").onclick = () => setLang(LANG === "zh" ? "en" : "zh");
+  $$("#langBtn [data-l]").forEach((b) => (b.onclick = () => b.dataset.l !== LANG && setLang(b.dataset.l)));
 }
 
 function applyStatic() {
-  document.documentElement.lang = LANG === "en" ? "en" : "zh-Hant";
+  document.documentElement.lang = LANG === "en" ? "en" : LANG === "ja" ? "ja" : "zh-Hant";
+  const DICT = LANG === "en" ? EN : LANG === "ja" ? JA : null;
   $$("[data-i18n],[data-i18n-html]").forEach((el) => {
     const k = el.dataset.i18n || el.dataset.i18nHtml;
     if (el.dataset.zh === undefined) el.dataset.zh = el.innerHTML;
-    el.innerHTML = LANG === "en" && EN[k] ? EN[k] : el.dataset.zh;
+    el.innerHTML = DICT && DICT[k] ? DICT[k] : el.dataset.zh;
   });
   $$("[data-i18n-ph]").forEach((el) => {
     if (el.dataset.zhph === undefined) el.dataset.zhph = el.placeholder;
-    el.placeholder = LANG === "en" ? EN[el.dataset.i18nPh] || el.dataset.zhph : el.dataset.zhph;
+    el.placeholder = DICT ? DICT[el.dataset.i18nPh] || el.dataset.zhph : el.dataset.zhph;
   });
 }
 const langHooks = [];
@@ -523,7 +734,61 @@ function initAdmin() {
    ========================================================= */
 renderChrome(); applyStatic();
 $$(".reveal").forEach((el) => rev.observe(el));
-({ home: initHome, shops: initShops, bell: initBell, about: initAbout, admin: initAdmin })[PAGE]?.();
+
+/* =========================================================
+   Analysis page — charts from interviews and projections
+   ========================================================= */
+function initAnalysis() {
+  const tip = $("#vizTip");
+  const showTip = (e) => {
+    const el = e.target.closest("[data-tip]");
+    if (!el) { tip.classList.remove("on"); return; }
+    tip.innerHTML = el.dataset.tip; tip.classList.add("on");
+    const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(innerWidth - r.width - 8, Math.max(8, e.clientX - r.width / 2)) + "px";
+    tip.style.top = (e.clientY - r.height - 14) + "px";
+  };
+  document.addEventListener("mousemove", showTip);
+  document.addEventListener("touchstart", (e) => showTip(e.touches[0] ? { target: e.target, clientX: e.touches[0].clientX, clientY: e.touches[0].clientY } : e), { passive: true });
+
+  const DROP = [["黑糖仙草剉冰", "Grass Jelly Ice", 40], ["小公寓咖啡廳", "Apartment Café", 30], ["政大茶亭", "Tea Pavilion", 40], ["小尚品", "Xiaoshangpin", 40], ["輕食先生", "Mr. Light Meals", 30]];
+  const WILL = [1, 0, 1, 2, 1];
+  const SPLIT = [["an.p1", 20.4, "#C58300"], ["an.p2", 71.4, "#3E6FB0"], ["an.p3", 18.4, "#CE4F3A"], ["an.p4", 93.8, "#3C9A74"]];
+  const MAXP = 50;
+  const render = () => {
+    $("#vizDrop").innerHTML = DROP.map(([zh, en, v]) => {
+      const name = LANG === "en" ? en : zh;
+      return `<div class="hb" data-tip="<b>${name}</b><br>${v}%"><span class="hb-l">${name}</span><span class="hb-t"><i style="--w:${(v / MAXP) * 100}%"></i></span><span class="hb-v">${v}%</span></div>`;
+    }).join("") + `<div class="hb-avg" style="--x:${(36 / MAXP) * 100}%"><span>${t("an.avg")} 36%</span></div>`;
+    const mx = Math.max(...WILL);
+    $("#vizWill").innerHTML = WILL.map((n, i) => `<div class="vb" data-tip="${i + 1} ${t("an.score")}: <b>${n}</b> ${t("an.ppl")}"><span class="vb-v">${n}</span><span class="vb-t"><i style="--h:${n ? (n / mx) * 100 : 0}%"></i></span><span class="vb-l">${i + 1}</span></div>`).join("");
+    const tot = SPLIT.reduce((a, s) => a + s[1], 0);
+    $("#vizSplit").innerHTML = SPLIT.map(([k, v, c]) => {
+      const pct = (v / tot) * 100;
+      return `<i style="--w:${pct}%;background:${c}" data-tip="<b>${t(k)}</b><br>NT$${v} · ${Math.round(pct)}%">${pct > 12 ? `<span>NT$${v}</span>` : ""}</i>`;
+    }).join("");
+    $("#vizSplitLegend").innerHTML = SPLIT.map(([k, v, c]) => `<li><i style="background:${c}"></i>${t(k)} <b>NT$${v}</b></li>`).join("");
+    calc();
+  };
+  const money = (n) => (LANG === "en" ? "NT$" + Math.round(n).toLocaleString("en-US") : n >= 10000 ? "約 " + (n / 10000).toFixed(1) + (LANG === "ja" ? " 万元" : " 萬") : "約 " + Math.round(n).toLocaleString("zh-TW") + " 元");
+  const calc = () => {
+    const sc = +$("#sScan").value, vi = +$("#sVisit").value, g = +$("#sGroup").value;
+    $("#vScan").textContent = sc.toFixed(1) + "%"; $("#vVisit").textContent = vi + "%"; $("#vGroup").textContent = g.toFixed(1);
+    const guests = (592000 + 507000) * (sc / 100) * (vi / 100) * g;
+    const rev = guests * 204 * 0.9, fee = rev * 0.1, profit = rev - guests * 204 * 0.35 - fee, net = fee - 2000;
+    $("#oGuests").textContent = Math.round(guests).toLocaleString() + (LANG === "en" ? "" : " 人");
+    $("#oRev").textContent = money(rev); $("#oProfit").textContent = money(profit); $("#oNet").textContent = money(net);
+  };
+  ["#sScan", "#sVisit", "#sGroup"].forEach((id) => $(id).addEventListener("input", calc));
+  langHooks.push(render); render();
+}
+
+function initAccess() {
+  const setMap = () => { const f = $("#gmap"); if (f) f.src = f.src.replace(/hl=[a-zA-Z-]+/, "hl=" + (LANG === "en" ? "en" : LANG === "ja" ? "ja" : "zh-TW")); };
+  langHooks.push(setMap); setMap();
+}
+
+({ home: initHome, shops: initShops, bell: initBell, about: initAbout, admin: initAdmin, analysis: initAnalysis, access: initAccess })[PAGE]?.();
 
 /* =========================================================
    Custom cursor (mouse / trackpad only)
@@ -565,6 +830,31 @@ $$(".reveal").forEach((el) => rev.observe(el));
     rx += (x - rx) * (calm ? 1 : 0.18); ry += (y - ry) * (calm ? 1 : 0.18);
     dot.style.transform = `translate3d(${x}px,${y}px,0)`;
     ring.style.translate = `${rx}px ${ry}px`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* =========================================================
+   Background reacts to the pointer: glow, lit dots, parallax
+   ========================================================= */
+(function pointerBackground() {
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fx = document.createElement("div"); fx.className = "bg-fx"; fx.setAttribute("aria-hidden", "true");
+  fx.innerHTML = '<i class="bg-glow"></i><i class="bg-dots"></i>';
+  document.body.prepend(fx);
+  let tx = innerWidth / 2, ty = innerHeight * 0.35, cx = tx, cy = ty, active = false;
+  const move = (px, py) => { tx = px; ty = py; if (!active) { active = true; root.classList.add("fx-on"); } };
+  addEventListener("pointermove", (e) => move(e.clientX, e.clientY), { passive: true });
+  addEventListener("touchmove", (e) => e.touches[0] && move(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  document.addEventListener("mouseleave", () => { active = false; root.classList.remove("fx-on"); });
+  (function loop() {
+    const k = calm ? 1 : 0.09;
+    cx += (tx - cx) * k; cy += (ty - cy) * k;
+    root.style.setProperty("--mx", cx.toFixed(1) + "px");
+    root.style.setProperty("--my", cy.toFixed(1) + "px");
+    root.style.setProperty("--px", ((cx / innerWidth - 0.5) * 2).toFixed(3));
+    root.style.setProperty("--py", ((cy / innerHeight - 0.5) * 2).toFixed(3));
     requestAnimationFrame(loop);
   })();
 })();

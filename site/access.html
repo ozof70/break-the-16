@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>if(location.pathname==="/management")location.replace("/management/"+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交通資訊｜假期不空城</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=20261209f">
+</head>
+<body data-page="access">
+<div id="hdr"></div>
+<main>
+<section class="page-hero">
+  <span class="kicker reveal" data-i18n="ac.k">Getting Here</span>
+  <h1 class="reveal d1" data-i18n="ac.h">交通資訊</h1>
+  <p class="page-lead reveal d2" data-i18n="ac.lead">從動物園到政大商圈，搭公車約 10 分鐘。</p>
+</section>
+
+<section class="sec tight">
+  <div class="map-card card reveal">
+    <iframe id="gmap" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+      src="https://www.google.com/maps?q=%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8&z=16&hl=zh-TW&output=embed"></iframe>
+  </div>
+  <div class="route-btns reveal d1">
+    <a class="btn btn-ink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E6%8D%B7%E9%81%8B%E5%8B%95%E7%89%A9%E5%9C%92%E7%AB%99&destination=%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8&travelmode=transit" data-i18n="ac.b1">🚌 動物園搭公車到政大</a>
+    <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E5%8B%95%E7%89%A9%E5%9C%92&destination=%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8%E9%81%94%E8%B3%A2%E5%9C%96%E6%9B%B8%E9%A4%A8&travelmode=driving" data-i18n="ac.b2">🚗 開車路線</a>
+    <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%81%9C%E8%BB%8A%E5%A0%B4+%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8" data-i18n="ac.b3">🅿️ 附近停車場</a>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="grid2">
+    <article class="card access-card reveal">
+      <span class="tag" data-i18n="ac.t1">公車</span>
+      <h3 data-i18n="ac.h1">從捷運動物園站到政大站</h3>
+      <ol class="steps">
+        <li data-i18n="ac.s1">搭捷運文湖線（棕線）到「動物園站」</li>
+        <li data-i18n="ac.s2">從 1 號出口出站，過馬路，右方公車亭</li>
+        <li data-i18n="ac.s3">搭以下任一路線，到「政大站」下車</li>
+      </ol>
+      <div class="bus-chips">
+        <span>羅斯福路幹線</span><span>236區</span><span>237</span><span>282</span><span>295</span><span>611</span><span>1503</span><span>棕3</span><span>棕6</span><span>棕18</span><span data-i18n="ac.r1">南環幹線</span>
+      </div>
+      <p class="muted" data-i18n="ac.n1">政大站就在校門口，商圈在對面的指南路二段、萬壽路一帶，下車走幾步就到。</p>
+    </article>
+    <article class="card access-card reveal d1">
+      <span class="tag" data-i18n="ac.t2">開車</span>
+      <h3 data-i18n="ac.h2">停車資訊</h3>
+      <div class="park">
+        <b data-i18n="ac.p1">政大校內停車（達賢圖書館收費停車場）</b>
+        <ul>
+          <li data-i18n="ac.p2">1 小時內免費</li>
+          <li data-i18n="ac.p3">超過 1 小時依現場公告計費</li>
+          <li data-i18n="ac.p4">約 40 個小型車位，限高 2.35 公尺</li>
+        </ul>
+      </div>
+      <p class="muted" data-i18n="ac.n2">商圈周邊車位不多，假日更難找，建議搭公車。收費以現場公告為準。</p>
+    </article>
+  </div>
+  <p class="tiny reveal" data-i18n="ac.src">資料整理自國立政治大學交通指南與停車場須知；班次與費率可能異動，出發前請以 Google 地圖或「台北等公車」即時資訊為準。</p>
+</section>
+</main>
+<div id="ftr"></div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=20261209f"></script>
+</body>
+</html>

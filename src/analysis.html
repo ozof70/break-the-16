@@ -1,0 +1,58 @@
+<!--title:數據分析-->
+<section class="page-hero">
+  <span class="kicker reveal" data-i18n="an.k">Data Analysis</span>
+  <h1 class="reveal d1" data-i18n="an.h">數據分析</h1>
+  <p class="page-lead reveal d2" data-i18n="an.lead">用幾張圖，看懂假期的商圈。</p>
+</section>
+
+<section class="sec tight">
+  <div class="viz-row">
+    <div class="card viz reveal">
+      <h3 data-i18n="an.c1">假期營收掉多少</h3>
+      <p class="viz-sub" data-i18n="an.c1s">5 家政大商圈店家</p>
+      <div class="hbars" id="vizDrop"></div>
+    </div>
+    <div class="card viz reveal d1">
+      <h3 data-i18n="an.c2">遊客願意來嗎</h3>
+      <p class="viz-sub" data-i18n="an.c2s">1 是不願意，5 是很願意</p>
+      <div class="vbars" id="vizWill"></div>
+      <p class="viz-note" data-i18n="an.c2n">優惠是動機，交通是門檻。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="card viz reveal">
+    <h3 data-i18n="an.s4">一位客人的 204 元怎麼分</h3>
+    <div class="stack" id="vizSplit" style="margin-top:18px"></div>
+    <ul class="legend" id="vizSplitLegend"></ul>
+  </div>
+</section>
+
+<section class="sec tight">
+  <h2 class="mini-h reveal" data-i18n="an.s5">一年下來</h2>
+  <div class="kpi-grid">
+    <div class="kpi-tile reveal"><small data-i18n="an.k0">到店客人</small><b data-i18n="an.k0v">約 4,121 位</b></div>
+    <div class="kpi-tile reveal d1"><small data-i18n="an.k1">商圈增加營業額</small><b data-i18n="an.k1v">約 75.7 萬</b></div>
+    <div class="kpi-tile reveal d2 strong"><small data-i18n="an.k2">合作店家增加利潤</small><b data-i18n="an.k2v">約 38.7 萬</b></div>
+  </div>
+</section>
+
+<section class="sec sec-ink tight">
+  <h2 class="mini-h reveal" data-i18n="an.s6">自己調調看</h2>
+  <div class="calc-box reveal">
+    <div class="sliders">
+      <label><span data-i18n="an.sl1">掃碼領券率</span><b id="vScan">1.0%</b><input type="range" id="sScan" min="0.5" max="3" step="0.1" value="1"></label>
+      <label><span data-i18n="an.sl2">到店率</span><b id="vVisit">15%</b><input type="range" id="sVisit" min="5" max="30" step="1" value="15"></label>
+      <label><span data-i18n="an.sl3">每組人數</span><b id="vGroup">2.5</b><input type="range" id="sGroup" min="1.5" max="4" step="0.1" value="2.5"></label>
+    </div>
+    <div class="calc-out">
+      <div><small data-i18n="an.o1">全年客人</small><b id="oGuests"></b></div>
+      <div><small data-i18n="an.o2">商圈營業額</small><b id="oRev"></b></div>
+      <div><small data-i18n="an.o3">店家增加利潤</small><b id="oProfit"></b></div>
+      <div><small data-i18n="an.o4">平台淨利</small><b id="oNet"></b></div>
+    </div>
+  </div>
+  <p class="tiny reveal" style="color:#cfc98f" data-i18n="an.src">訪談與試算數字，實際以試辦結果為準。</p>
+</section>
+<div class="viz-tip" id="vizTip" role="tooltip"></div>
