@@ -65,9 +65,12 @@ with sync_playwright() as p:
         else:
             page.evaluate(f"window.scrollTo({{top:{y},behavior:'smooth'}})")
 
-    page.goto(BASE + "index.html", wait_until="networkidle")
-    page.wait_for_timeout(300)
+    page.goto("about:blank")
     cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 92, "everyNthFrame": 1, "maxWidth": 780, "maxHeight": 1688})
+    mark("loader")
+    page.goto(BASE + "index.html", wait_until="commit")
+    page.wait_for_function("!document.getElementById('loader')", timeout=10000)
+    page.wait_for_load_state("networkidle")
     mark("hero"); wait(1.8); smooth(330); wait(2.2); smooth(0); wait(0.8)
 
     mark("cta"); page.locator(".hero-cta .btn-ink").tap(); wait(1.6)
@@ -99,6 +102,9 @@ with sync_playwright() as p:
     page.locator('#filter .chip[data-f="異國"]').tap(); wait(0.9)
     page.locator('#filter .chip[data-f="all"]').tap(); wait(0.7)
     mark("modal"); page.locator("#shopGrid .shop").first.tap(); wait(2.4)
+    page.goto(BASE + "access.html", wait_until="load"); mark("access"); wait(2.6)
+    smooth(sel=".bus-chips", block="center"); wait(2.0)
+    smooth(sel=".park", block="center"); wait(1.4)
     mark("end"); wait(0.5)
     cdp.send("Page.stopScreencast")
     br.close()

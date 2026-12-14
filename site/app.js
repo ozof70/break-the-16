@@ -130,6 +130,7 @@ const EN = {
   "ac.p4": "About 40 car spaces, height limit 2.35 m",
   "ac.n2": "Parking around the food street is scarce, especially on weekends, so the bus is easier. Rates as posted on site.",
   "ac.src": "Compiled from NCCU's transport guide and parking rules. Routes and rates can change; check Google Maps or the Taipei bus app before you go.",
+  "f.veg": "Vegetarian",
 };
 const JA = {
   "hero.t1": "假期", "hero.t2": "不空城", "hero.sub": "政大商圏・長期休暇の集客活性化プロジェクト",
@@ -251,9 +252,11 @@ const JA = {
   "ac.p4": "普通車約40台、高さ制限2.35m",
   "ac.n2": "商店街周辺は駐車スペースが少なく、休日は特に見つけにくいのでバスがおすすめです。料金は現地の表示に準じます。",
   "ac.src": "国立政治大学の交通案内と駐車場規定をもとに作成。路線や料金は変わることがあります。お出かけ前にGoogleマップや「台北等公車」アプリでご確認ください。",
+  "f.veg": "ベジタリアン",
 };
 const JS = {
   zh: {
+    "minL": "最低消費", "price": "客單價約", "aud.family": "動物園家庭遊客", "aud.student": "留校學生日常用餐", "aud.bell": "心動鈴多人合菜", "f.veg": "素食",
     "nav.home": "轉盤優惠", "nav.why": "為什麼做這個", "nav.analysis": "數據分析", "nav.bell": "心動鈴", "nav.shops": "合作店家", "nav.access": "交通資訊", "nav.about": "關於我們", "nav.cta": "立即轉一轉", "nav.menu": "選單",
     "foot.tag": "讓政大商圈的假期也熱鬧。", "foot.links": "頁面", "foot.contact": "聯繫", "foot.copy": "© 2026 假期不空城・國立政治大學",
     "mode.solo": "一人模式", "mode.duo": "二人模式", "mode.group": "多人模式",
@@ -270,6 +273,7 @@ const JS = {
     "w.student": "政大學生", "w.intl": "外籍／交換生", "w.local": "附近居民", "w.other": "其他", "persons": "人",
   },
   en: {
+    "minL": "Min. spend", "price": "Avg. spend ~", "aud.family": "Zoo families", "aud.student": "Everyday student meals", "aud.bell": "Meal Bell groups", "f.veg": "Vegetarian",
     "nav.home": "Spin", "nav.why": "Why", "nav.analysis": "Analysis", "nav.bell": "Meal Bell", "nav.shops": "Shops", "nav.access": "Getting here", "nav.about": "About", "nav.cta": "Spin now", "nav.menu": "Menu",
     "foot.tag": "Keeping NCCU's food street lively, even on holidays.", "foot.links": "Pages", "foot.contact": "Contact", "foot.copy": "© 2026 No Empty Town · National Chengchi University",
     "mode.solo": "Solo", "mode.duo": "Pair", "mode.group": "Group",
@@ -286,6 +290,7 @@ const JS = {
     "w.student": "NCCU student", "w.intl": "International", "w.local": "Local", "w.other": "Other", "persons": "ppl",
   },
   ja: {
+    "minL": "最低利用額", "price": "客単価 約", "aud.family": "動物園のファミリー", "aud.student": "学生の日常ごはん", "aud.bell": "ときめきベルの大皿", "f.veg": "ベジタリアン",
     "nav.home": "ルーレット", "nav.why": "なぜやるのか", "nav.analysis": "データ分析", "nav.bell": "ときめきベル", "nav.shops": "提携店舗", "nav.access": "アクセス", "nav.about": "チーム紹介", "nav.cta": "今すぐ回す", "nav.menu": "メニュー",
     "foot.tag": "政大の商店街を、休暇中もにぎやかに。", "foot.links": "ページ", "foot.contact": "連絡先", "foot.copy": "© 2026 假期不空城・国立政治大学",
     "mode.solo": "おひとりモード", "mode.duo": "ふたりモード", "mode.group": "グループモード",
@@ -308,42 +313,62 @@ const t = (k) => JS[LANG][k] ?? JS.zh[k] ?? k;
    Shops — real shops around NCCU
    ========================================================= */
 const SHOPS = [
-  { id: "waffle", zh: "小木屋鬆餅 政大店", en: "Xiaomuwu Waffles (NCCU)", cat: "早午餐", img: "assets/waffle.png", color: "#F6C453", addr: ["政大商圈・指南路二段", "Zhinan Rd Sec. 2"], hours: "10:00–21:00",
-    deals: { solo: ["鹹鬆餅加點飲品 免費升級大杯", "Free large drink with a savory waffle"], duo: ["雙人鬆餅分享組 9 折", "10% off waffle set for two"], group: ["滿 $600 送招牌甜鬆餅", "Free signature waffle over $600"] } },
-  { id: "juicy", zh: "Juicy Bun Burger", en: "Juicy Bun Burger", cat: "西式", icon: "🍔", color: "#E76F51", addr: ["政大校門口前", "Across from NCCU main gate"], hours: "11:00–21:00",
+  { id: "shangxin", zh: "尚欣早午餐", en: "Shang Xin Brunch", cat: "早午餐", kind: ["早午餐", "Brunch"], aud: "family", price: 96, icon: "🥪", color: "#FFD6A5", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["早午餐套餐 飲品升級大杯", "Free large drink with a brunch set"], duo: ["雙人套餐 加送薯餅", "Free hash brown with a set for two"], group: ["4 人以上 送兒童鬆餅一份", "Free kids' pancake for 4+"] } },
+  { id: "hkbbq", zh: "港式燒臘", en: "Hong Kong BBQ", cat: "中式", kind: ["燒臘", "Cantonese roast"], aud: "student", price: 105, icon: "🍖", color: "#F4A261", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["燒臘飯 加飯不加價", "Extra rice free with a roast rice plate"], duo: ["兩份便當 送例湯兩碗", "Two free soups with two meals"], group: ["3 人以上 叉燒加量", "Extra char siu for 3+"] } },
+  { id: "burger", zh: "美式漢堡店", en: "American Burgers", cat: "西式", kind: ["漢堡", "Burgers"], aud: "family", price: 280, icon: "🍔", color: "#E76F51", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
     deals: { solo: ["主餐加購薯條 半價", "Half-price fries with a main"], duo: ["點兩份堡 送分享薯條", "Free sharing fries with two burgers"], group: ["4 人以上送洋蔥圈拼盤", "Free onion ring platter for 4+"] } },
-  { id: "libai", zh: "李白 Breakfast × Coffee", en: "Li Bai Breakfast × Coffee", cat: "早午餐", icon: "☕", color: "#A8DADC", addr: ["政大周邊・萬壽路", "Wanshou Rd, near NCCU"], hours: "07:30–15:00",
-    deals: { solo: ["早午餐飲品升級大杯", "Free large drink upgrade"], duo: ["雙人早午餐套餐 85 折", "15% off brunch for two"], group: ["分享盤 滿 $800 折 $100", "$100 off platters over $800"] } },
-  { id: "minzhong", zh: "敏忠小吃", en: "Minzhong Eatery", cat: "中式", icon: "🍳", color: "#F4A261", addr: ["政大側門斜對面", "Opposite NCCU side gate"], hours: "11:00–20:30",
-    deals: { solo: ["炒飯／蓋飯 加蛋免費", "Free egg with fried rice / rice bowl"], duo: ["兩份主餐送燙青菜", "Free greens with two mains"], group: ["合菜點糖醋魚 折 $50", "$50 off sweet & sour fish"] } },
-  { id: "jinghua", zh: "京華小吃", en: "Jinghua Eatery", cat: "中式", icon: "🥟", color: "#E9C46A", addr: ["新光路一段 13 號", "No. 13, Xinguang Rd Sec. 1"], hours: "11:00–20:00",
-    deals: { solo: ["炒麵疙瘩 送例湯", "Free soup with fried dough noodles"], duo: ["雙人小菜拼盤 9 折", "10% off side platter for two"], group: ["3 人以上 滿 $500 送小菜", "Free side for 3+ over $500"] } },
-  { id: "apo", zh: "阿婆排骨飯", en: "Apo Pork Chop Rice", cat: "中式", icon: "🍱", color: "#D4A373", addr: ["萬壽路 12 號", "No. 12, Wanshou Rd"], hours: "11:15–20:00",
-    deals: { solo: ["排骨飯 加購滷蛋 $5", "Braised egg add-on $5"], duo: ["雙人便當 折 $20", "$20 off two bento"], group: ["5 個以上便當 95 折", "5% off 5+ bento"] } },
-  { id: "shousiyi", zh: "首思義", en: "Shousiyi Noodles", cat: "中式", icon: "🍜", color: "#BDE0FE", addr: ["政大公車站旁", "Next to NCCU bus stop"], hours: "11:00–20:00",
-    deals: { solo: ["意麵 加大不加價", "Free large noodles"], duo: ["兩碗麵送一盤滷味", "Free braised snacks with two bowls"], group: ["多人滷味拼盤 85 折", "15% off group braised platter"] } },
-  { id: "hulu", zh: "呼嚕小酒館", en: "Hulu Bistro", cat: "西式", icon: "🍷", color: "#CDB4DB", addr: ["指南路二段 106 號", "No. 106, Zhinan Rd Sec. 2"], hours: "14:00–24:00",
-    deals: { solo: ["下午茶套餐 飲品免費升級", "Free drink upgrade with afternoon tea"], duo: ["雙人下午茶 9 折", "10% off tea for two"], group: ["分享餐 滿 $1200 送甜點", "Free dessert over $1,200"] } },
-  { id: "bangkok", zh: "小曼谷 泰式料理", en: "Little Bangkok Thai", cat: "異國", icon: "🌶️", color: "#90BE6D", addr: ["政大商圈", "Near NCCU"], hours: "11:30–21:00",
-    deals: { solo: ["打拋豬飯 送泰式奶茶", "Free Thai tea with basil pork rice"], duo: ["雙人套餐 送泰式奶茶一杯", "Free Thai tea with a set for two"], group: ["合菜 3 道以上送月亮蝦餅", "Free shrimp cake with 3+ dishes"] } },
-  { id: "arirang", zh: "阿里郎韓國小吃", en: "Arirang Korean", cat: "異國", icon: "🍲", color: "#F28482", addr: ["政大商圈", "Near NCCU"], hours: "11:00–21:00",
-    deals: { solo: ["石鍋拌飯 送小菜", "Free side with bibimbap"], duo: ["部隊鍋雙人份 9 折", "10% off army stew for two"], group: ["4 人以上部隊鍋加料免費", "Free stew toppings for 4+"] } },
-  { id: "mcd", zh: "麥當勞 政大店", en: "McDonald's NCCU", cat: "西式", img: "assets/mcd.png", color: "#FFE08A", addr: ["指南路二段", "Zhinan Rd Sec. 2"], hours: "24h",
-    deals: { solo: ["超值套餐 升級中薯", "Free medium fries upgrade"], duo: ["雙人分享盒 折 $30", "$30 off sharing box"], group: ["分享餐 加贈雞塊", "Free nuggets with sharing meal"] } },
-  { id: "8way", zh: "八方雲集", en: "Bafang Dumpling", cat: "中式", img: "assets/8way.png", color: "#FFD166", addr: ["政大商圈", "Near NCCU"], hours: "10:00–21:00",
-    deals: { solo: ["鍋貼 10 顆送豆漿", "Free soy milk with 10 potstickers"], duo: ["雙人水餃組 折 $20", "$20 off dumplings for two"], group: ["滿 $500 送酸辣湯", "Free hot & sour soup over $500"] } },
-  { id: "xiancao", zh: "黑糖仙草剉冰", en: "Brown Sugar Grass Jelly Ice", cat: "早午餐", icon: "🍧", color: "#C9A27E", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
-    deals: { solo: ["剉冰配料 加量不加價", "Extra toppings at no charge"], duo: ["兩碗剉冰 各加一份配料", "One extra topping on each of two bowls"], group: ["3 碗以上 每碗加料免費", "Free topping on every bowl for 3+"] } },
-  { id: "apartment", zh: "小公寓咖啡廳", en: "Little Apartment Café", cat: "早午餐", icon: "🏠", color: "#D8C3A5", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
-    deals: { solo: ["平日離峰 飲品 9 折", "10% off drinks, weekday off-peak"], duo: ["第二杯 8 折", "20% off your second drink"], group: ["4 人以上整單 85 折（平日離峰）", "15% off for 4+, weekday off-peak"] } },
-  { id: "teahouse", zh: "政大茶亭", en: "NCCU Tea Pavilion", cat: "早午餐", icon: "🧋", color: "#B5E48C", addr: ["政大商圈・外帶", "Near NCCU · takeaway"], hours: ["依店家公告", "See in-store"], talked: true,
-    deals: { solo: ["每杯折 $5", "$5 off each drink"], duo: ["買 2 杯送加料", "Free add-in with 2 drinks"], group: ["買 4 杯送加料", "Free add-ins with 4 drinks"] } },
-  { id: "xiaoshang", zh: "小尚品", en: "Xiaoshangpin Hot Pot", cat: "中式", icon: "🍲", color: "#F28482", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
-    deals: { solo: ["晚餐時段 白飯／麵加量", "Extra rice or noodles at dinner"], duo: ["雙人鍋 加送蔬菜盤", "Free veggie plate with a pot for two"], group: ["4 人以上 送一盤肉", "Free plate of meat for 4+"] } },
-  { id: "mrlight", zh: "輕食先生", en: "Mr. Light Meals", cat: "西式", icon: "🥗", color: "#95D5B2", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
+  { id: "lazypasta", zh: "Lazy Pasta", en: "Lazy Pasta", cat: "西式", kind: ["義大利麵", "Pasta"], aud: "family", price: 330, icon: "🍝", color: "#F6C453", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["義大利麵 加點濃湯免費", "Free soup with a pasta"], duo: ["雙人分享 送提拉米蘇", "Free tiramisu for two"], group: ["4 人以上 送薯條拼盤", "Free fries platter for 4+"] } },
+  { id: "curryudon", zh: "日式咖哩烏龍店", en: "Japanese Curry Udon", cat: "異國", kind: ["咖哩烏龍", "Curry udon"], aud: "family", price: 230, icon: "🍛", color: "#E9C46A", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["咖哩烏龍 加麵不加價", "Extra udon at no charge"], duo: ["兩碗 送炸物小拼盤", "Free small fried plate with two bowls"], group: ["3 碗以上 每碗加送溫泉蛋", "Free onsen egg on every bowl for 3+"] } },
+  { id: "mrlight", zh: "Mr Light 輕食先生", en: "Mr. Light Meals", cat: "西式", kind: ["健康餐盒", "Healthy boxes"], aud: "student", price: 180, icon: "🥗", color: "#95D5B2", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
     deals: { solo: ["單人套餐 9 折", "10% off a set meal"], duo: ["兩份套餐 9 折", "10% off two set meals"], group: ["3 份以上套餐 9 折", "10% off 3+ set meals"] } },
+  { id: "shiding", zh: "食鼎鵝肉", en: "Shiding Goose", cat: "中式", kind: ["鵝肉", "Goose"], aud: "student", price: 130, icon: "🍗", color: "#D8C3A5", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["鵝肉飯 加購燙青菜半價", "Half-price greens with goose rice"], duo: ["兩人 送滷味小菜", "Free braised side for two"], group: ["切盤滿 $500 鵝肉加量", "Extra goose on platters over $500"] } },
+  { id: "xiaoshang", zh: "小尚品火鍋", en: "Xiaoshangpin Hot Pot", cat: "中式", kind: ["火鍋", "Hot pot"], aud: "bell", price: 320, icon: "🍲", color: "#F28482", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"], talked: true,
+    deals: { solo: ["晚餐時段 白飯／麵加量", "Extra rice or noodles at dinner"], duo: ["雙人鍋 加送蔬菜盤", "Free veggie plate with a pot for two"], group: ["4 人以上 送一盤肉", "Free plate of meat for 4+"] } },
+  { id: "sichuan", zh: "四川飯館", en: "Sichuan Kitchen", cat: "中式", kind: ["川菜", "Sichuan"], aud: "bell", price: 250, icon: "🌶️", color: "#FF8C82", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["單人套餐 白飯續碗免費", "Free rice refill with a set meal"], duo: ["雙人合菜 送涼拌小菜", "Free cold appetizer for two"], group: ["4 人以上 合菜 9 折", "10% off family-style dishes for 4+"] } },
+  { id: "suhuanzhen", zh: "素還真", en: "Su Huan Zhen Vegetarian", cat: "素食", kind: ["素食", "Vegetarian"], aud: "student", price: 85, icon: "🥬", color: "#B5E48C", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["素食便當 加送湯品", "Free soup with a veggie bento"], duo: ["兩份便當 送豆漿兩杯", "Two free soy milks with two bentos"], group: ["5 份以上 9 折", "10% off 5+ meals"] } },
+  { id: "bangkok", zh: "小曼谷泰式", en: "Little Bangkok Thai", cat: "異國", kind: ["泰式", "Thai"], aud: "bell", price: 240, icon: "🍤", color: "#A8DADC", addr: ["政大商圈", "Near NCCU"], hours: ["依店家公告", "See in-store"],
+    deals: { solo: ["打拋豬飯 送泰式奶茶", "Free Thai tea with basil pork rice"], duo: ["雙人套餐 送泰式奶茶一杯", "Free Thai tea with a set for two"], group: ["合菜 3 道以上送月亮蝦餅", "Free shrimp cake with 3+ dishes"] } },
 ];
 const JA_TXT = {
+  "早午餐套餐 飲品升級大杯": "ブランチセットのドリンクをLサイズに",
+  "雙人套餐 加送薯餅": "ふたりセットにハッシュポテトをプレゼント",
+  "4 人以上 送兒童鬆餅一份": "4人以上でキッズパンケーキをプレゼント",
+  "燒臘飯 加飯不加價": "焼臘ご飯の大盛り無料",
+  "兩份便當 送例湯兩碗": "お弁当2つでスープ2杯をプレゼント",
+  "3 人以上 叉燒加量": "3人以上でチャーシュー増量",
+  "義大利麵 加點濃湯免費": "パスタにスープ無料",
+  "雙人分享 送提拉米蘇": "ふたりでティラミスをプレゼント",
+  "4 人以上 送薯條拼盤": "4人以上でポテト盛り合わせをプレゼント",
+  "咖哩烏龍 加麵不加價": "カレーうどんの麺大盛り無料",
+  "兩碗 送炸物小拼盤": "2杯で揚げ物の小皿をプレゼント",
+  "3 碗以上 每碗加送溫泉蛋": "3杯以上で全杯に温泉卵をプレゼント",
+  "鵝肉飯 加購燙青菜半價": "鵝肉飯に青菜のおひたしを半額で",
+  "兩人 送滷味小菜": "ふたりで煮込みの小皿をプレゼント",
+  "切盤滿 $500 鵝肉加量": "$500以上の盛り合わせでガチョウ肉増量",
+  "單人套餐 白飯續碗免費": "セットのご飯おかわり無料",
+  "雙人合菜 送涼拌小菜": "ふたりの大皿料理に冷菜をプレゼント",
+  "4 人以上 合菜 9 折": "4人以上で大皿料理10%オフ",
+  "素食便當 加送湯品": "ベジ弁当にスープ付き",
+  "兩份便當 送豆漿兩杯": "お弁当2つで豆乳2杯をプレゼント",
+  "5 份以上 9 折": "5食以上で10%オフ",
+  "早午餐": "ブランチ",
+  "燒臘": "香港式ロースト",
+  "漢堡": "バーガー",
+  "義大利麵": "パスタ",
+  "咖哩烏龍": "カレーうどん",
+  "健康餐盒": "ヘルシーボックス",
+  "鵝肉": "ガチョウ料理",
+  "火鍋": "火鍋（鍋料理）",
+  "川菜": "四川料理",
+  "素食": "ベジタリアン",
+  "泰式": "タイ料理",
   "政大商圈・指南路二段": "政大商店街・指南路二段", "政大校門口前": "政大正門前", "政大周邊・萬壽路": "政大周辺・萬壽路", "政大側門斜對面": "政大通用門の斜め向かい",
   "新光路一段 13 號": "新光路一段13号", "萬壽路 12 號": "萬壽路12号", "政大公車站旁": "政大バス停そば", "指南路二段 106 號": "指南路二段106号",
   "政大商圈": "政大商店街", "指南路二段": "指南路二段", "依店家公告": "店頭表示に準ずる", "政大商圈・外帶": "政大商店街・テイクアウト",
@@ -365,12 +390,14 @@ const JA_TXT = {
   "晚餐時段 白飯／麵加量": "夕食時はごはん／麺の大盛り無料", "雙人鍋 加送蔬菜盤": "ふたり鍋に野菜盛りをプレゼント", "4 人以上 送一盤肉": "4人以上でお肉1皿をプレゼント",
   "單人套餐 9 折": "おひとりセット10%オフ", "兩份套餐 9 折": "セット2つで10%オフ", "3 份以上套餐 9 折": "セット3つ以上で10%オフ",
 };
-const JA_NAME = { mcd: "マクドナルド 政大店" };
-const CAT_JA = { 中式: "中華", 西式: "洋食", 早午餐: "ブランチ", 異國: "エスニック" };
+const JA_NAME = { hkbbq: "香港式ロースト", burger: "アメリカンバーガー", curryudon: "和風カレーうどん", sichuan: "四川料理店", bangkok: "小曼谷（タイ料理）" };
+const CAT_JA = { 中式: "中華", 西式: "洋食", 早午餐: "ブランチ", 異國: "エスニック", 素食: "ベジタリアン" };
 const L = (pair) => (LANG === "en" ? pair[1] : LANG === "ja" ? JA_TXT[pair[0]] ?? pair[1] : pair[0]);
 const nm = (s) => (LANG === "en" ? s.en : LANG === "ja" ? JA_NAME[s.id] ?? s.zh : s.zh);
-const CAT_EN = { 中式: "Chinese", 西式: "Western", 早午餐: "Brunch", 異國: "International" };
+const CAT_EN = { 中式: "Chinese", 西式: "Western", 早午餐: "Brunch", 異國: "International", 素食: "Vegetarian" };
 const catL = (c) => (LANG === "en" ? CAT_EN[c] : LANG === "ja" ? CAT_JA[c] : c);
+const minFor = (s, m) => Math.ceil((s.price * { solo: 1, duo: 2, group: 4 }[m] * 0.9) / 10) * 10;
+const minTxt = (s, m) => `${t("minL")} $${minFor(s, m)}`;
 const hrs = (s) => (Array.isArray(s.hours) ? L(s.hours) : s.hours);
 const talkedTag = (s) => (s.talked ? `<span class="talked">${t("talked")}</span>` : "");
 const iconHTML = (s) => (s.img ? `<img src="${s.img}" alt="" loading="lazy">` : s.icon);
@@ -536,9 +563,9 @@ function initHome() {
     const s = current, c = $("#coupon");
     $("#cIcon").innerHTML = iconHTML(s); $("#cIcon").style.background = s.color;
     $("#cMode").textContent = t("mode." + mode); $("#cShop").textContent = nm(s);
-    $("#cAddr").textContent = `${L(s.addr)}・${t("hours")} ${hrs(s)}`;
+    $("#cAddr").textContent = `${L(s.kind)}・${t("price")} $${s.price}`;
     $("#cOffer").textContent = L(s.deals[mode]);
-    $("#cRules").innerHTML = [t("min." + mode), t("ppl." + mode), t("r.hours"), t("r.nostack"), t("r.exp"), t("r.limit")].map((r) => `<li>${r}</li>`).join("");
+    $("#cRules").innerHTML = [minTxt(s, mode), t("ppl." + mode), t("r.hours"), t("r.nostack"), t("r.exp"), t("r.limit")].map((r) => `<li>${r}</li>`).join("");
     $("#cCode").textContent = code;
     if (!fresh) return;
     $("#qr").innerHTML = Array.from({ length: 169 }, (_, i) => {
@@ -571,8 +598,8 @@ function initShops() {
       <button class="shop" style="animation-delay:${i * 0.05}s" data-id="${s.id}">
         <div class="shop-head"><div class="shop-icon" style="background:${s.color}">${iconHTML(s)}</div>
         <div><h4>${esc(nm(s))}</h4><p class="meta">${L(s.addr)}</p></div></div>
-        <span class="cat">${catL(s.cat)}</span>${talkedTag(s)}
-        <p class="meta">${t("hours")} ${hrs(s)}</p>
+        <span class="cat">${L(s.kind)}</span><span class="aud aud-${s.aud}">${t("aud." + s.aud)}</span>${talkedTag(s)}
+        <p class="meta">${t("price")} $${s.price}</p>
         <div class="deal">${L(s.deals.solo)}</div>
       </button>`).join("");
   };
@@ -585,9 +612,9 @@ function initShops() {
     const card = e.target.closest(".shop"); if (!card) return;
     const s = findShop(card.dataset.id);
     $("#modalBody").innerHTML = `
-      <div class="shop-head"><div class="shop-icon" style="background:${s.color}">${iconHTML(s)}</div><div><h3>${esc(nm(s))}</h3><p class="meta">${L(s.addr)}・${t("hours")} ${hrs(s)}</p>${talkedTag(s)}</div></div>
+      <div class="shop-head"><div class="shop-icon" style="background:${s.color}">${iconHTML(s)}</div><div><h3>${esc(nm(s))}</h3><p class="meta">${L(s.kind)}・${t("price")} $${s.price}</p>${talkedTag(s)}</div></div>
       <p class="modal-k">${t("deals")}</p>
-      ${["solo", "duo", "group"].map((m) => `<div class="modal-deal"><span class="tag">${t("mode." + m)}</span><b>${L(s.deals[m])}</b><small>${t("min." + m)}</small></div>`).join("")}
+      ${["solo", "duo", "group"].map((m) => `<div class="modal-deal"><span class="tag">${t("mode." + m)}</span><b>${L(s.deals[m])}</b><small>${minTxt(s, m)}</small></div>`).join("")}
       <a class="btn btn-ink" href="index.html#wheel" style="margin-top:18px;width:100%">${t("goWheel")}</a>`;
     dlg.showModal();
   });
@@ -643,7 +670,7 @@ function initBell() {
       return toast(t("bell.fail"));
     }
     btn.classList.remove("ringing"); btn.disabled = false;
-    const catOf = { chinese: "中式", western: "西式", intl: "異國", veg: "早午餐" };
+    const catOf = { chinese: "中式", western: "西式", intl: "異國", veg: "素食" };
     let fit = SHOPS.filter((s) => pref.includes("any") || pref.some((p) => catOf[p] === s.cat));
     if (!fit.length) fit = SHOPS;
     fit = fit.slice().sort(() => Math.random() - 0.5).slice(0, 4);

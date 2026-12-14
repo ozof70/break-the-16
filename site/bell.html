@@ -9,9 +9,85 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=20261209f">
+<link rel="stylesheet" href="style.css?v=20261214b">
 </head>
 <body data-page="bell">
+<!--loader-->
+<div id="loader" aria-hidden="true">
+<style>
+#loader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#FFF4A3;
+  background-image:radial-gradient(60% 50% at 30% 25%,rgba(255,200,120,.55),transparent 70%),radial-gradient(50% 45% at 75% 80%,rgba(200,235,150,.45),transparent 70%);
+  font-family:"Noto Sans TC","Noto Sans JP",system-ui,sans-serif;color:#111;clip-path:circle(150% at 50% 46%);transition:clip-path .8s cubic-bezier(.7,0,.3,1)}
+#loader.out{clip-path:circle(0% at 50% 46%)}
+#loader .ld{display:flex;flex-direction:column;align-items:center;gap:18px;transform:translateY(-4%)}
+#loader .stage{position:relative;width:240px;height:240px}
+#loader .orbit{position:absolute;inset:0;animation:ldSpin 9s linear infinite}
+#loader .orbit span{position:absolute;left:50%;top:50%;font-size:28px;margin:-17px 0 0 -17px;width:34px;height:34px;display:grid;place-items:center}
+#loader .orbit span:nth-child(1){transform:rotate(0deg) translateY(-112px) rotate(0deg)}
+#loader .orbit span:nth-child(2){transform:rotate(90deg) translateY(-112px) rotate(-90deg)}
+#loader .orbit span:nth-child(3){transform:rotate(180deg) translateY(-112px) rotate(-180deg)}
+#loader .orbit span:nth-child(4){transform:rotate(270deg) translateY(-112px) rotate(-270deg)}
+#loader .orbit span i{font-style:normal;display:block;animation:ldCounter 9s linear infinite}
+#loader .shadow{position:absolute;left:50%;bottom:34px;width:96px;height:14px;margin-left:-48px;border-radius:50%;background:rgba(17,17,17,.18);animation:ldShadow .9s ease-in-out infinite}
+#loader .buddy{position:absolute;left:50%;bottom:44px;width:120px;height:120px;margin-left:-60px;transform-origin:50% 100%;animation:ldBounce .9s cubic-bezier(.5,0,.5,1) infinite}
+#loader .body{position:absolute;inset:0;border-radius:50%;background:#111}
+#loader .eye{position:absolute;top:40px;width:20px;height:20px;border-radius:50%;background:#fff;animation:ldBlink 3.2s infinite}
+#loader .eye::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#111}
+#loader .eye.l{left:30px}#loader .eye.r{right:30px}
+#loader .cheek{position:absolute;top:66px;width:16px;height:9px;border-radius:50%;background:#F2848A}
+#loader .cheek.l{left:18px}#loader .cheek.r{right:18px}
+#loader .mouth{position:absolute;left:50%;top:66px;width:16px;height:9px;margin-left:-8px;border:3px solid #fff;border-top:0;border-radius:0 0 12px 12px}
+#loader .bowl{position:absolute;left:50%;bottom:-6px;width:84px;height:40px;margin-left:-42px;background:#FFD86B;border:3px solid #111;border-radius:0 0 42px 42px}
+#loader .bowl::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;height:10px;border-radius:6px;background:#fff;border:3px solid #111}
+#loader .steam{position:absolute;left:50%;bottom:150px;width:60px;height:46px;margin-left:-30px}
+#loader .steam i{position:absolute;bottom:0;width:8px;height:30px;border-radius:8px;border-left:3px solid rgba(17,17,17,.45);animation:ldSteam 1.8s ease-in-out infinite;opacity:0}
+#loader .steam i:nth-child(1){left:8px}#loader .steam i:nth-child(2){left:26px;animation-delay:.45s}#loader .steam i:nth-child(3){left:44px;animation-delay:.9s}
+#loader .brand{font-weight:900;font-size:28px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+#loader .brand b{display:inline-flex;gap:4px}#loader .brand b i{width:16px;height:16px;border-radius:50%;background:#111;display:block}
+#loader .msg{font-weight:700;font-size:15px;color:#5a5638;display:flex;align-items:baseline;gap:2px}
+#loader .msg em{font-style:normal;display:inline-block;animation:ldDot 1.2s infinite}
+#loader .msg em:nth-child(3){animation-delay:.2s}#loader .msg em:nth-child(4){animation-delay:.4s}
+#loader .bar{width:160px;height:6px;border-radius:6px;background:rgba(17,17,17,.12);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:40%;border-radius:6px;background:#111;animation:ldBar 1.1s ease-in-out infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldCounter{to{transform:rotate(-360deg)}}
+@keyframes ldBounce{0%,100%{transform:translateY(0) scale(1.08,.9)}15%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-38px) scale(.95,1.06)}85%{transform:translateY(0) scale(1,1)}}
+@keyframes ldShadow{0%,100%{transform:scale(1.1);opacity:1}50%{transform:scale(.6);opacity:.5}}
+@keyframes ldBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ldSteam{0%{transform:translateY(8px) scaleY(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-26px) scaleY(1.1);opacity:0}}
+@keyframes ldDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@keyframes ldBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){#loader *{animation-duration:0s!important;animation-iteration-count:1!important}}
+</style>
+<div class="ld">
+  <div class="stage">
+    <div class="orbit"><span><i>🍜</i></span><span><i>🥟</i></span><span><i>🧋</i></span><span><i>🍤</i></span></div>
+    <div class="steam"><i></i><i></i><i></i></div>
+    <div class="shadow"></div>
+    <div class="buddy"><div class="body"></div><span class="eye l"></span><span class="eye r"></span><span class="cheek l"></span><span class="cheek r"></span><span class="mouth"></span><div class="bowl"></div></div>
+  </div>
+  <div class="brand"><b><i></i><i></i></b><span id="ldName">假期不空城</span></div>
+  <div class="msg"><span id="ldMsg">開飯中</span><em>.</em><em>.</em><em>.</em></div>
+  <div class="bar"><i></i></div>
+</div>
+<script>
+(function () {
+  var L = "zh"; try { L = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : (navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"); } catch (e) {}
+  var M = { zh: ["假期不空城", "開飯中"], en: ["No Empty Town", "Setting the table"], ja: ["假期不空城", "ごはん準備中"] }[L] || ["假期不空城", "開飯中"];
+  document.getElementById("ldName").textContent = M[0]; document.getElementById("ldMsg").textContent = M[1];
+  var home = document.body.getAttribute("data-page") === "home", seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+  var el = document.getElementById("loader");
+  if (!home && seen) { el.remove(); return; }
+  var t0 = Date.now(), MIN = 1600;
+  var fired = false;
+  function done() { if (fired) return; fired = true; setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 850); }, Math.max(0, MIN - (Date.now() - t0))); }
+  if (document.readyState === "complete") done(); else window.addEventListener("load", done);
+  setTimeout(done, 6000);
+})();
+</script>
+</div>
+<!--/loader-->
 <div id="hdr"></div>
 <main>
 <section class="page-hero">
@@ -61,6 +137,6 @@
 </main>
 <div id="ftr"></div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=20261209f"></script>
+<script src="app.js?v=20261214b"></script>
 </body>
 </html>

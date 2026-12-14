@@ -24,11 +24,11 @@ frames = d["frames"]; fts = [f[0] for f in frames]
 M = {n: t for n, t in d["marks"]}
 
 # ---------------- timeline ----------------
-INTRO, OUTRO = 2.0, 2.9
+INTRO, OUTRO = 1.8, 2.7
 segs = [
-    (M["hero"] + 1.3, M["cta"], 3.0), (M["cta"], M["spin"], 1.8), (M["spin"], M["coupon"], 3.4),
-    (M["coupon"], M["menu"], 2.6), (M["menu"], M["form"], 1.9), (M["form"], M["ring"], 3.3),
-    (M["ring"], M["shops"], 3.3), (M["shops"], M["end"], 3.6),
+    (M["loader"] + 0.5, M["hero"], 2.2), (M["hero"], M["cta"], 2.4), (M["cta"], M["spin"], 1.7), (M["spin"], M["coupon"], 3.4),
+    (M["coupon"], M["menu"], 2.3), (M["menu"], M["form"], 1.6), (M["form"], M["ring"], 2.8),
+    (M["ring"], M["shops"], 2.9), (M["shops"], M["access"], 2.6), (M["access"], M["end"], 3.1),
 ]
 PH0 = INTRO; PH1 = PH0 + sum(s[2] for s in segs); TOTAL = PH1 + OUTRO
 seg_out = []; acc = PH0
@@ -36,11 +36,12 @@ for s in segs: seg_out.append((acc, acc + s[2])); acc += s[2]
 
 CAPS = [  # (start, kicker, title, sub)
     (seg_out[0][0], "HOME", "Bring the street\nback to life.", "Bilingual and mobile-first"),
-    (seg_out[1][0], "COUPON WHEEL", "Spin for\na deal.", "10–15% off at local shops"),
-    (seg_out[3][0], "REDEEM", "Show it.\nRedeem it.", "One QR scan at the counter"),
-    (seg_out[4][0], "MEAL BELL", "Never eat\nalone.", "Set time, budget and taste"),
-    (seg_out[6][0], "MATCHED", "Matched\nby taste.", "A table, plus shops to try"),
-    (seg_out[7][0], "PARTNER SHOPS", "17 local\npartners.", "Every deal at a glance"),
+    (seg_out[2][0], "COUPON WHEEL", "Spin for\na deal.", "10–15% off at local shops"),
+    (seg_out[4][0], "REDEEM", "Show it.\nRedeem it.", "One QR scan at the counter"),
+    (seg_out[5][0], "MEAL BELL", "Never eat\nalone.", "Set time, budget and taste"),
+    (seg_out[7][0], "MATCHED", "Matched\nby taste.", "A table, plus shops to try"),
+    (seg_out[8][0], "PARTNER SHOPS", "11 local\npartners.", "Every deal at a glance"),
+    (seg_out[9][0], "GETTING HERE", "10 minutes\nby bus.", "Bus routes, parking and Google Maps"),
 ]
 
 def src_time(t):
