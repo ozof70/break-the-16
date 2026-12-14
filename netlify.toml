@@ -2,6 +2,16 @@
   publish = "site"
   functions = "netlify/functions"
 
+[[redirects]]
+  from = "/demo"
+  to = "/iphone.html"
+  status = 200
+
+[[redirects]]
+  from = "/demo/*"
+  to = "/iphone.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

@@ -40,7 +40,7 @@
 </head>
 <body>
 <div class="panel">
-  <h1>iPhone 預覽</h1>
+  <h1>假期不空城・手機預覽</h1>
   <p>用滑鼠直接點畫面操作，滾輪可捲動。左邊按鈕可快速切換頁面。</p>
   <button data-p="index.html" class="on">首頁・轉盤</button>
   <button data-p="why.html">為什麼做這個</button>
@@ -58,19 +58,25 @@
     <div class="screen">
       <div class="status"><span id="clock">9:41</span><span>5G ▮</span></div>
       <div class="island"></div>
-      <iframe id="view" src="index.html" title="iPhone preview"></iframe>
+      <iframe id="view" title="iPhone preview"></iframe>
       <div class="home-bar"></div>
     </div>
   </div>
 </div>
 <script>
   const stage = document.getElementById("stage"), view = document.getElementById("view");
+  /* works at /iphone.html, /demo and /demo/ (also under /management) */
+  const ROOT = location.pathname.replace(/(demo\/?|demo\/index\.html|iphone\.html)$/, "");
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  view.src = ROOT + "index.html";
+  document.querySelector("link[rel=icon]").href = ROOT + "favicon.svg";
+  if (!LOCAL) document.getElementById("live").remove();
   const fit = () => { const s = Math.min(1, (innerHeight - 40) / 880, (innerWidth - 20) / 420); stage.style.transform = `scale(${s})`; };
   addEventListener("resize", fit); fit();
   const tick = () => { const d = new Date(); document.getElementById("clock").textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); };
   tick(); setInterval(tick, 10000);
   document.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => {
-    view.src = b.dataset.p;
+    view.src = ROOT + b.dataset.p;
     document.querySelectorAll("[data-p]").forEach((x) => x.classList.toggle("on", x === b));
   });
   view.addEventListener("load", () => {
@@ -83,10 +89,10 @@
   /* auto-refresh: when the site's files change, reload the phone on the same page */
   const watched = () => ["app.js", "style.css", (view.contentWindow?.location.pathname.split("/").pop() || "index.html")];
   const stamp = async () => (await Promise.all(watched().map((f) =>
-    fetch(f.split("?")[0], { method: "HEAD", cache: "no-store" }).then((r) => (r.headers.get("last-modified") || "") + (r.headers.get("etag") || "")).catch(() => "")
+    fetch(ROOT + f.split("?")[0], { method: "HEAD", cache: "no-store" }).then((r) => (r.headers.get("last-modified") || "") + (r.headers.get("etag") || "")).catch(() => "")
   ))).join("|");
   let last = null;
-  setInterval(async () => {
+  if (LOCAL) setInterval(async () => {
     const now = await stamp();
     if (last !== null && now !== last) {
       const w = view.contentWindow, y = w.scrollY;
